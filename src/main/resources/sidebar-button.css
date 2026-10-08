@@ -1,0 +1,17 @@
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cccccc;
+    -fx-border-color: transparent;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 2px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+/* Estado cuando el cursor pasa por encima (Hover) */
+.sidebar-button:hover {
+    -fx-background-color: #1b3555;          /* Un fondo un poco más claro que #000f22 */
+    -fx-text-fill: #ffffff;                /* Texto blanco brillante */
+    -fx-border-color: #00a8ff;             /* Borde cyan brillante que se ilumina */
+}
