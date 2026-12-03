@@ -5,7 +5,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -13,7 +12,12 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane stylesheets="@../sidebar-button.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Estructura.Controller.CorteCajaController">
+<BorderPane prefHeight="650.0" prefWidth="1150.0"
+            style="-fx-background-color: radial-gradient(center 50% 50%, radius 100%, #1e3c72 0%, #0a1128 100%);"
+            stylesheets="@../sidebar-button.css"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Estructura.Controller.CorteCajaController">
     <center>
         <VBox spacing="20.0" BorderPane.alignment="CENTER">
             <padding>
@@ -22,15 +26,18 @@
             <children>
                 <HBox alignment="CENTER_LEFT" spacing="14.0">
                     <children>
-                        <VBox spacing="2.0">
+                        <VBox spacing="3.0">
                             <children>
                                 <Label style="-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;" text="Corte de Caja" />
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 13px;" text="Resumen de efectivo, entradas, salidas y cierre de turno" />
+                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 13px;" text="Resumen de cuentas cerradas y totales acumulados del turno" />
                             </children>
                         </VBox>
-
                         <Region HBox.hgrow="ALWAYS" />
-
+                        <Button fx:id="btnActualizarCorte"
+                                mnemonicParsing="false"
+                                prefHeight="38.0"
+                                style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 16;"
+                                text="↻ Actualizar Corte" />
                         <ImageView fitHeight="56.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
                             <image>
                                 <Image url="@../Images/Logo.png" />
@@ -39,70 +46,44 @@
                     </children>
                 </HBox>
 
+                <!-- TARJETAS RESUMEN -->
                 <HBox spacing="18.0">
                     <children>
-                        <VBox spacing="6.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 16; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 16; -fx-border-width: 1.5;" HBox.hgrow="ALWAYS">
-                            <padding>
-                                <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
-                            </padding>
+                        <VBox spacing="6.0" prefWidth="260.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 16; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-padding: 16;">
                             <children>
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;" text="FONDO INICIAL" />
-                                <Label fx:id="lblFondoInicial" style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="0.00" />
+                                <Label style="-fx-text-fill: rgba(255,255,255,0.75); -fx-font-size: 13px;" text="Cuentas Cerradas Hoy" />
+                                <Label fx:id="lblCantidadCuentas" style="-fx-text-fill: #ffffff; -fx-font-size: 28px; -fx-font-weight: bold;" text="0" />
                             </children>
                         </VBox>
-                        <VBox spacing="6.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 16; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 16; -fx-border-width: 1.5;" HBox.hgrow="ALWAYS">
-                            <padding>
-                                <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
-                            </padding>
+
+                        <VBox spacing="6.0" prefWidth="320.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 16; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-padding: 16;">
                             <children>
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;" text="TOTAL VENTAS" />
-                                <Label fx:id="lblTotalVentasCorte" style="-fx-text-fill: #00a8ff; -fx-font-size: 20px; -fx-font-weight: bold;" text="0.00" />
-                            </children>
-                        </VBox>
-                        <VBox spacing="6.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 16; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 16; -fx-border-width: 1.5;" HBox.hgrow="ALWAYS">
-                            <padding>
-                                <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
-                            </padding>
-                            <children>
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;" text="EFECTIVO ESPERADO" />
-                                <Label fx:id="lblEfectivoEsperado" style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="0.00" />
+                                <Label style="-fx-text-fill: rgba(255,255,255,0.75); -fx-font-size: 13px;" text="Ingreso Total del Corte" />
+                                <Label fx:id="lblMontoTotalCorte" style="-fx-text-fill: #38bdf8; -fx-font-size: 28px; -fx-font-weight: bold;" text="\$0.00" />
                             </children>
                         </VBox>
                     </children>
                 </HBox>
 
-                <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                <!-- TABLA DE CUENTAS CERRADAS -->
+                <VBox spacing="12.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5;" VBox.vgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                    </padding>
                     <children>
-                        <VBox prefWidth="320.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5;">
-                            <padding>
-                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                            </padding>
-                            <children>
-                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;" text="Registrar Corte" />
-                                <TextField fx:id="txtEfectivoContado" prefHeight="40.0" promptText="Efectivo contado en caja" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
-                                <TextField fx:id="txtObservacionesCorte" prefHeight="40.0" promptText="Observaciones / comentarios" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
-                                <Button fx:id="btnGenerarCorte" maxWidth="Infinity" mnemonicParsing="false" prefHeight="42.0" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="GENERAR CORTE" />
-                            </children>
-                        </VBox>
-
-                        <VBox spacing="12.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5;" HBox.hgrow="ALWAYS">
-                            <padding>
-                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                            </padding>
-                            <children>
-                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;" text="Historial de Cortes" />
-                                <TableView fx:id="tablaCortes" VBox.vgrow="ALWAYS">
-                                    <columns>
-                                        <TableColumn fx:id="colCorteId" prefWidth="90.0" text="Folio" />
-                                        <TableColumn fx:id="colCorteFecha" prefWidth="150.0" text="Fecha" />
-                                        <TableColumn fx:id="colCorteTotal" prefWidth="130.0" text="Total" />
-                                        <TableColumn fx:id="colCorteDiferencia" prefWidth="130.0" text="Diferencia" />
-                                    </columns>
-                                </TableView>
-                            </children>
-                        </VBox>
+                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;" text="Detalle de Cuentas Cerradas" />
+                        <TableView fx:id="tablaCorteCuentas" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colCorteCodigo" prefWidth="120.0" text="Código" />
+                                <TableColumn fx:id="colCorteCliente" prefWidth="220.0" text="Cliente / Cuenta" />
+                                <TableColumn fx:id="colCorteMesa" prefWidth="110.0" text="Mesa" />
+                                <TableColumn fx:id="colCortePersonas" prefWidth="100.0" text="Personas" />
+                                <TableColumn fx:id="colCorteTotal" prefWidth="130.0" text="Total Cobrado" />
+                                <TableColumn fx:id="colCorteCierre" prefWidth="180.0" text="Hora de Cierre" />
+                            </columns>
+                        </TableView>
                     </children>
-                </HBox>
+                </VBox>
             </children>
         </VBox>
     </center>

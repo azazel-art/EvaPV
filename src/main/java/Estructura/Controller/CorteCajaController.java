@@ -1,8 +1,8 @@
 package Estructura.Controller;
 
-import Estructura.Model.CorteCajaItem;
 import Estructura.Servicios.ConexionDB;
 import Estructura.Servicios.SqlQueryLoader;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -12,10 +12,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.math.BigDecimal;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -23,156 +20,88 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class CorteCajaController implements Initializable {
 
-    @FXML private Label lblFondoInicial;
-    @FXML private Label lblTotalVentasCorte;
-    @FXML private Label lblEfectivoEsperado;
+    public record FilaCorte(
+            String codigo,
+            String cliente,
+            String mesa,
+            int personas,
+            double total,
+            String horaCierre
+    ) {}
 
-    @FXML private TextField txtEfectivoContado;
-    @FXML private TextField txtObservacionesCorte;
-    @FXML private Button btnGenerarCorte;
+    @FXML private Button btnActualizarCorte;
+    @FXML private Label lblCantidadCuentas;
+    @FXML private Label lblMontoTotalCorte;
 
-    @FXML private TableView<CorteCajaItem> tablaCortes;
-    @FXML private TableColumn<CorteCajaItem, Integer> colCorteId;
-    @FXML private TableColumn<CorteCajaItem, String> colCorteFecha;
-    @FXML private TableColumn<CorteCajaItem, BigDecimal> colCorteTotal;
-    @FXML private TableColumn<CorteCajaItem, BigDecimal> colCorteDiferencia;
+    @FXML private TableView<FilaCorte> tablaCorteCuentas;
+    @FXML private TableColumn<FilaCorte, String> colCorteCodigo;
+    @FXML private TableColumn<FilaCorte, String> colCorteCliente;
+    @FXML private TableColumn<FilaCorte, String> colCorteMesa;
+    @FXML private TableColumn<FilaCorte, String> colCortePersonas;
+    @FXML private TableColumn<FilaCorte, String> colCorteTotal;
+    @FXML private TableColumn<FilaCorte, String> colCorteCierre;
 
-    private final ObservableList<CorteCajaItem> listaCortes = FXCollections.observableArrayList();
-    private final SqlQueryLoader consultasSql = new SqlQueryLoader("/sql/corte_caja.sql");
-    private final DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-
-    private BigDecimal fondoInicialActual = BigDecimal.ZERO;
-    private BigDecimal totalVentasActual = BigDecimal.ZERO;
-    private BigDecimal efectivoEsperadoActual = BigDecimal.ZERO;
+    private final ObservableList<FilaCorte> listaCorte = FXCollections.observableArrayList();
+    private final SqlQueryLoader sqlCorte = new SqlQueryLoader("/sql/corte_caja.sql");
+    private final DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         configurarTabla();
-        if (btnGenerarCorte != null) {
-            btnGenerarCorte.setOnAction(e -> generarCorte());
+        if (btnActualizarCorte != null) {
+            btnActualizarCorte.setOnAction(e -> cargarCorteDelDia());
         }
-        cargarResumenTurno();
-        cargarHistorialCortes();
+        cargarCorteDelDia();
     }
 
     private void configurarTabla() {
-        colCorteId.setCellValueFactory(new PropertyValueFactory<>("folio"));
-        colCorteFecha.setCellValueFactory(new PropertyValueFactory<>("fecha"));
-        colCorteTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
-        colCorteDiferencia.setCellValueFactory(new PropertyValueFactory<>("diferencia"));
-        tablaCortes.setItems(listaCortes);
+        colCorteCodigo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().codigo()));
+        colCorteCliente.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().cliente()));
+        colCorteMesa.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().mesa()));
+        colCortePersonas.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().personas())));
+        colCorteTotal.setCellValueFactory(d -> new SimpleStringProperty(String.format(Locale.US, "$%.2f", d.getValue().total())));
+        colCorteCierre.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().horaCierre()));
+        tablaCorteCuentas.setItems(listaCorte);
     }
 
-    private void cargarResumenTurno() {
-        String sql = consultasSql.obtener("obtenerResumenTurno");
+    private void cargarCorteDelDia() {
+        listaCorte.clear();
+        double sumaTotal = 0.0;
 
-        try (Connection conn = ConexionDB.obtenerConexion();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            if (rs.next()) {
-                fondoInicialActual = rs.getBigDecimal("fondo_Inicial");
-                totalVentasActual = rs.getBigDecimal("total_Ventas");
-                if (fondoInicialActual == null) fondoInicialActual = BigDecimal.ZERO;
-                if (totalVentasActual == null) totalVentasActual = BigDecimal.ZERO;
-                efectivoEsperadoActual = fondoInicialActual.add(totalVentasActual);
-            }
-
-            lblFondoInicial.setText(fondoInicialActual.toPlainString());
-            lblTotalVentasCorte.setText(totalVentasActual.toPlainString());
-            lblEfectivoEsperado.setText(efectivoEsperadoActual.toPlainString());
-
-        } catch (SQLException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar resumen", e.getMessage());
-        }
-    }
-
-    private void cargarHistorialCortes() {
-        String sql = consultasSql.obtener("listarCortes");
-        listaCortes.clear();
-
+        String sql = sqlCorte.obtener("listarCuentasCerradasDelDia");
         try (Connection conn = ConexionDB.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                Timestamp ts = rs.getTimestamp("fecha_Corte");
-                String fechaStr = ts != null ? ts.toLocalDateTime().format(formatoFecha) : "";
-                listaCortes.add(new CorteCajaItem(
-                        rs.getInt("id_Corte"),
-                        fechaStr,
-                        rs.getBigDecimal("total_Efectivo_Fisico"),
-                        rs.getBigDecimal("diferencia")
+                double total = rs.getDouble("total_Cuenta");
+                sumaTotal += total;
+                Timestamp ts = rs.getTimestamp("fecha_Cierre");
+                String cierre = ts != null ? ts.toLocalDateTime().format(formatoHora) : "-";
+
+                listaCorte.add(new FilaCorte(
+                        rs.getString("codigo_Cuenta"),
+                        rs.getString("nombre_Cuenta"),
+                        rs.getString("mesa"),
+                        rs.getInt("cantidad_Personas"),
+                        total,
+                        cierre
                 ));
             }
+
+            lblCantidadCuentas.setText(String.valueOf(listaCorte.size()));
+            lblMontoTotalCorte.setText(String.format(Locale.US, "$%.2f", sumaTotal));
         } catch (SQLException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar historial", e.getMessage());
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error en Corte de Caja");
+            alert.setHeaderText(null);
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
         }
-    }
-
-    private void generarCorte() {
-        String contadoTexto = txtEfectivoContado.getText().trim();
-        if (contadoTexto.isEmpty()) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Dato faltante",
-                    "Ingresa el efectivo contado en caja para generar el corte.");
-            return;
-        }
-
-        BigDecimal efectivoContado;
-        try {
-            efectivoContado = new BigDecimal(contadoTexto.replace(",", ""));
-        } catch (NumberFormatException ex) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Monto inválido",
-                    "Escribe un valor numérico válido en efectivo contado.");
-            return;
-        }
-
-        BigDecimal diferencia = efectivoContado.subtract(efectivoEsperadoActual);
-        String observaciones = txtObservacionesCorte.getText().trim();
-        String turno = observaciones.isEmpty() ? "General" :
-                observaciones.substring(0, Math.min(observaciones.length(), 30));
-
-        String sqlInsertar = consultasSql.obtener("insertarCorte");
-
-        try (Connection conn = ConexionDB.obtenerConexion();
-             PreparedStatement psInsert = conn.prepareStatement(sqlInsertar)) {
-
-            // Ajusta id_Empleado según el empleado activo en tu tabla Empleados
-            psInsert.setInt(1, 1);
-            psInsert.setString(2, turno);
-            psInsert.setBigDecimal(3, fondoInicialActual);
-            psInsert.setBigDecimal(4, efectivoEsperadoActual);
-            psInsert.setBigDecimal(5, efectivoContado);
-
-            int idCorteGenerado = 0;
-            try (ResultSet rs = psInsert.executeQuery()) {
-                if (rs.next()) {
-                    idCorteGenerado = rs.getInt(1);
-                }
-            }
-
-            txtEfectivoContado.clear();
-            txtObservacionesCorte.clear();
-            cargarResumenTurno();
-            cargarHistorialCortes();
-
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Corte registrado",
-                    "Corte #" + idCorteGenerado + " guardado con diferencia de " + diferencia.toPlainString() + ".");
-
-        } catch (SQLException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al registrar corte", e.getMessage());
-        }
-    }
-
-    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
-        Alert alert = new Alert(tipo);
-        alert.setTitle(titulo);
-        alert.setHeaderText(null);
-        alert.setContentText(mensaje);
-        alert.showAndWait();
     }
 }

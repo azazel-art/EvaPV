@@ -25,16 +25,38 @@
                 <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
             </padding>
             <children>
-                <HBox alignment="CENTER_LEFT" spacing="14.0">
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
                     <children>
                         <ImageView fx:id="imgHeaderProductos" fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true" />
-                        <VBox spacing="2.0">
+                        <VBox spacing="3.0">
                             <children>
-                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;" text="Productos" />
+                                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                    <children>
+                                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;" text="Productos" />
+                                        <Label fx:id="lblSeccionActiva"
+                                               style="-fx-background-color: rgba(13, 130, 203, 0.35); -fx-text-fill: #ffffff; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 4 12; -fx-background-radius: 12; -fx-border-color: rgba(255,255,255,0.3); -fx-border-radius: 12;"
+                                               text="Sección: General" />
+                                    </children>
+                                </HBox>
                                 <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 13px;" text="Registro, edición y catálogo general de artículos y categorías" />
                             </children>
                         </VBox>
                         <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnAgregarACuenta"
+                                mnemonicParsing="false"
+                                prefHeight="38.0"
+                                style="-fx-background-color: #16a34a; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 14;"
+                                text="+ Agregar a Cuenta Activa" />
+                        <Button fx:id="btnVolverCuenta"
+                                mnemonicParsing="false"
+                                prefHeight="38.0"
+                                style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 14;"
+                                text="Ver Cuenta / Cobrar" />
+                        <Button fx:id="btnVolverMenu"
+                                mnemonicParsing="false"
+                                prefHeight="38.0"
+                                style="-fx-background-color: rgba(255,255,255,0.12); -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.3); -fx-border-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 14;"
+                                text="← Volver a Menú" />
                         <ImageView fitHeight="56.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
                             <image>
                                 <Image url="@../Images/Logo.png" />
@@ -45,16 +67,17 @@
 
                 <HBox spacing="20.0" VBox.vgrow="ALWAYS">
                     <children>
-                        <VBox prefWidth="330.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5;">
+                        <VBox prefWidth="330.0" spacing="12.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5;">
                             <padding>
                                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                             </padding>
                             <children>
                                 <Label style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;" text="Datos del Producto" />
-                                <TextField fx:id="txtProdCodigo" prefHeight="40.0" promptText="Código del artículo" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
-                                <TextField fx:id="txtProdNombre" prefHeight="40.0" promptText="Nombre del producto" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
-                                <TextField fx:id="txtProdCategoria" prefHeight="40.0" promptText="Categoría" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
-                                <TextField fx:id="txtProdDescripcion" prefHeight="40.0" promptText="Descripción breve" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
+                                <TextField fx:id="txtProdCodigo" prefHeight="38.0" promptText="Código del artículo" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
+                                <TextField fx:id="txtProdNombre" prefHeight="38.0" promptText="Nombre del producto" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
+                                <TextField fx:id="txtProdCategoria" prefHeight="38.0" promptText="Categoría" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
+                                <TextField fx:id="txtProdPrecio" prefHeight="38.0" promptText="Precio ($)" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
+                                <TextField fx:id="txtProdDescripcion" prefHeight="38.0" promptText="Descripción breve / unidad" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
                                 <Button fx:id="btnGuardarProducto" maxWidth="Infinity" mnemonicParsing="false" prefHeight="42.0" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="GUARDAR PRODUCTO" />
                             </children>
                         </VBox>
@@ -67,10 +90,11 @@
                                 <Label style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;" text="Catálogo de Productos" />
                                 <TableView fx:id="tablaProductos" VBox.vgrow="ALWAYS">
                                     <columns>
-                                        <TableColumn fx:id="colProdCodigo" prefWidth="100.0" text="Código" />
+                                        <TableColumn fx:id="colProdCodigo" prefWidth="95.0" text="Código" />
                                         <TableColumn fx:id="colProdNombre" prefWidth="180.0" text="Nombre" />
-                                        <TableColumn fx:id="colProdCategoria" prefWidth="140.0" text="Categoría" />
-                                        <TableColumn fx:id="colProdDescripcion" prefWidth="200.0" text="Descripción" />
+                                        <TableColumn fx:id="colProdCategoria" prefWidth="130.0" text="Categoría" />
+                                        <TableColumn fx:id="colProdPrecio" prefWidth="105.0" text="Precio" />
+                                        <TableColumn fx:id="colProdDescripcion" prefWidth="160.0" text="Descripción" />
                                     </columns>
                                 </TableView>
                             </children>

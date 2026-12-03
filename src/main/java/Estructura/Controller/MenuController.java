@@ -1,139 +1,112 @@
 package Estructura.Controller;
 
-import Estructura.Model.MenuItemRow;
-import Estructura.Servicios.ConexionDB;
-import Estructura.Servicios.SqlQueryLoader;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 
-import java.math.BigDecimal;
+import java.io.IOException;
 import java.net.URL;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Types;
 import java.util.ResourceBundle;
 
 public class MenuController implements Initializable {
 
-    @FXML private TextField txtNombreMenu;
-    @FXML private TextField txtCategoriaMenu;
-    @FXML private TextField txtPrecioMenu;
-    @FXML private Button btnGuardarMenu;
+    @FXML private VBox cardPlatillos;
+    @FXML private VBox cardBebidas;
+    @FXML private VBox cardBotellas;
+    @FXML private VBox cardPostres;
+    @FXML private VBox cardCenas;
+    @FXML private VBox cardRestaurante;
 
-    @FXML private TableView<MenuItemRow> tablaMenu;
-    @FXML private TableColumn<MenuItemRow, String> colMenuNombre;
-    @FXML private TableColumn<MenuItemRow, String> colMenuCategoria;
-    @FXML private TableColumn<MenuItemRow, BigDecimal> colMenuPrecio;
-    @FXML private TableColumn<MenuItemRow, String> colMenuEstado;
-
-    private final ObservableList<MenuItemRow> listaMenu = FXCollections.observableArrayList();
-    private final SqlQueryLoader consultasSql = new SqlQueryLoader("/sql/menu.sql");
+    @FXML private Button btnSeccionPlatillos;
+    @FXML private Button btnSeccionBebidas;
+    @FXML private Button btnSeccionBotellas;
+    @FXML private Button btnSeccionPostres;
+    @FXML private Button btnSeccionCenas;
+    @FXML private Button btnSeccionRestaurante;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        configurarTabla();
-        if (btnGuardarMenu != null) {
-            btnGuardarMenu.setOnAction(e -> guardarElementoMenu());
+        configurarSeccion(cardPlatillos, btnSeccionPlatillos, "Platillos");
+        configurarSeccion(cardBebidas, btnSeccionBebidas, "Bebidas");
+        configurarSeccion(cardBotellas, btnSeccionBotellas, "Botellas");
+        configurarSeccion(cardPostres, btnSeccionPostres, "Postres");
+        configurarSeccion(cardCenas, btnSeccionCenas, "Cenas");
+        configurarSeccion(cardRestaurante, btnSeccionRestaurante, "Restaurante");
+    }
+
+    private void configurarSeccion(VBox card, Button boton, String categoria) {
+        if (boton != null) {
+            boton.setOnAction(e -> abrirArticulosFiltrados(categoria));
         }
-        cargarMenu();
-    }
-
-    private void configurarTabla() {
-        colMenuNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
-        colMenuCategoria.setCellValueFactory(new PropertyValueFactory<>("categoria"));
-        colMenuPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
-        colMenuEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
-        tablaMenu.setItems(listaMenu);
-    }
-
-    private void cargarMenu() {
-        String sql = consultasSql.obtener("listarElementosMenu");
-        listaMenu.clear();
-
-        try (Connection conn = ConexionDB.obtenerConexion();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            while (rs.next()) {
-                BigDecimal precio = rs.getBigDecimal("costo_Unitario");
-                if (precio == null) {
-                    precio = BigDecimal.ZERO;
+        if (card != null) {
+            card.setOnMouseClicked(e -> {
+                if (e.getTarget() != boton) {
+                    abrirArticulosFiltrados(categoria);
                 }
-                String unidad = rs.getString("unidad_Medida");
-                String estado = (unidad != null && !unidad.isBlank()) ? "Disponible (" + unidad + ")" : "Disponible";
-
-                listaMenu.add(new MenuItemRow(
-                        rs.getInt("id_Producto"),
-                        rs.getString("codigo_SKU"),
-                        rs.getString("nombre"),
-                        rs.getString("categoria"),
-                        precio,
-                        estado
-                ));
-            }
-        } catch (SQLException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar menú", e.getMessage());
+            });
         }
     }
 
-    private void guardarElementoMenu() {
-        String nombre = txtNombreMenu.getText().trim();
-        String categoria = txtCategoriaMenu.getText().trim();
-        String precioTexto = txtPrecioMenu.getText().trim();
+    private void abrirArticulosFiltrados(String categoria) {
+        ProductosController.setFiltroInicial(categoria);
 
-        if (nombre.isEmpty() || categoria.isEmpty() || precioTexto.isEmpty()) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Campos incompletos",
-                    "Completa nombre, categoría y precio del elemento.");
+        URL fxmlUrl = getClass().getResource("/View/ProductosView.fxml");
+        if (fxmlUrl == null) {
+            fxmlUrl = getClass().getResource("/Vista/ProductosView.fxml");
+        }
+        if (fxmlUrl == null) {
+            mostrarError("No se encontró ProductosView.fxml en /View/ ni en /Vista/.");
             return;
         }
 
-        BigDecimal precio;
         try {
-            precio = new BigDecimal(precioTexto.replace(",", ""));
-        } catch (NumberFormatException ex) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Precio inválido",
-                    "Ingresa un número válido en el campo de precio.");
-            return;
-        }
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Node vistaProductos = loader.load();
 
-        String sql = consultasSql.obtener("insertarElementoMenu");
+            Node origen = cardPlatillos != null ? cardPlatillos : btnSeccionPlatillos;
+            Pane contenedor = localizarContenedor(origen);
 
-        try (Connection conn = ConexionDB.obtenerConexion();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setNull(1, Types.VARCHAR);
-            ps.setString(2, nombre);
-            ps.setString(3, categoria);
-            ps.setString(4, "pza");
-            ps.setBigDecimal(5, precio);
-
-            ps.executeUpdate();
-            txtNombreMenu.clear();
-            txtCategoriaMenu.clear();
-            txtPrecioMenu.clear();
-            cargarMenu();
-
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Guardado",
-                    "Elemento agregado al menú en EvaniaDB.");
-
-        } catch (SQLException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al guardar en menú", e.getMessage());
+            if (contenedor != null) {
+                contenedor.getChildren().setAll(vistaProductos);
+            } else {
+                mostrarError("No se encontró el contenedor central (#centerArea) para mostrar los productos.");
+            }
+        } catch (IOException ex) {
+            ex.printStackTrace();
+            mostrarError("Error al abrir ProductosView.fxml: " + ex.getMessage());
         }
     }
 
-    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
-        Alert alert = new Alert(tipo);
-        alert.setTitle(titulo);
+    private Pane localizarContenedor(Node nodo) {
+        Node actual = nodo;
+        while (actual != null) {
+            if (actual instanceof Pane pane && "centerArea".equals(pane.getId())) {
+                return pane;
+            }
+            actual = actual.getParent();
+        }
+
+        if (nodo != null && nodo.getScene() != null) {
+            Parent root = nodo.getScene().getRoot();
+            if (root != null) {
+                Node encontrado = root.lookup("#centerArea");
+                if (encontrado instanceof Pane pane) {
+                    return pane;
+                }
+            }
+        }
+        return null;
+    }
+
+    private void mostrarError(String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Navegación a Productos");
         alert.setHeaderText(null);
         alert.setContentText(mensaje);
         alert.showAndWait();

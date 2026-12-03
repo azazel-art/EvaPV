@@ -1,12 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
@@ -18,26 +22,28 @@
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="Estructura.Controller.PuntoVentaController">
     <center>
-        <VBox spacing="20.0" BorderPane.alignment="CENTER">
+        <VBox spacing="18.0" BorderPane.alignment="CENTER">
             <padding>
-                <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
+                <Insets bottom="22.0" left="26.0" right="26.0" top="22.0" />
             </padding>
             <children>
                 <HBox alignment="CENTER_LEFT" spacing="14.0">
                     <children>
-                        <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
-                            <image>
-                                <Image url="@../Icons/PuntoV.png" />
-                            </image>
-                        </ImageView>
-                        <VBox spacing="2.0">
+                        <VBox spacing="3.0">
                             <children>
-                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;" text="Punto de Venta" />
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 13px;" text="Captura de artículos, carrito actual y cobro" />
+                                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                    <children>
+                                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;" text="Punto de Venta • Cuentas y Mesas" />
+                                        <Label fx:id="lblCuentaActivaBadge"
+                                               style="-fx-background-color: rgba(13, 130, 203, 0.35); -fx-text-fill: #ffffff; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 4 12; -fx-background-radius: 12; -fx-border-color: rgba(255,255,255,0.3); -fx-border-radius: 12;"
+                                               text="Sin cuenta seleccionada" />
+                                    </children>
+                                </HBox>
+                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 13px;" text="Abre una cuenta por mesa o cliente, acumula consumo desde el Menú y cierra cuenta para corte" />
                             </children>
                         </VBox>
                         <Region HBox.hgrow="ALWAYS" />
-                        <ImageView fitHeight="56.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="54.0" fitWidth="125.0" pickOnBounds="true" preserveRatio="true">
                             <image>
                                 <Image url="@../Images/Logo.png" />
                             </image>
@@ -45,46 +51,133 @@
                     </children>
                 </HBox>
 
-                <HBox spacing="20.0" VBox.vgrow="ALWAYS">
-                    <VBox spacing="12.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5;" HBox.hgrow="ALWAYS">
-                        <padding>
-                            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                        </padding>
-                        <children>
-                            <HBox spacing="12.0">
-                                <children>
-                                    <TextField fx:id="txtCodigoArticulo" prefHeight="40.0" promptText="Código o nombre del producto" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" HBox.hgrow="ALWAYS" />
-                                    <TextField fx:id="txtCantidadVenta" prefHeight="40.0" prefWidth="90.0" promptText="Cant." style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
-                                    <Button fx:id="btnAgregarProducto" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="AGREGAR" />
-                                </children>
-                            </HBox>
+                <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox prefWidth="470.0" spacing="14.0">
+                            <children>
+                                <VBox spacing="12.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 18; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 18; -fx-border-width: 1.5;" VBox.vgrow="ALWAYS">
+                                    <padding>
+                                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                                    </padding>
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <children>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;" text="Cuentas / Mesas Abiertas" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Button fx:id="btnMostrarFormCuenta"
+                                                        mnemonicParsing="false"
+                                                        prefHeight="34.0"
+                                                        style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 14;"
+                                                        text="+ Agregar Cuenta" />
+                                            </children>
+                                        </HBox>
 
-                            <TableView fx:id="tablaCarrito" VBox.vgrow="ALWAYS">
-                                <columns>
-                                    <TableColumn fx:id="colPosCodigo" prefWidth="100.0" text="Código" />
-                                    <TableColumn fx:id="colPosProducto" prefWidth="220.0" text="Producto" />
-                                    <TableColumn fx:id="colPosCantidad" prefWidth="80.0" text="Cant." />
-                                    <TableColumn fx:id="colPosPrecio" prefWidth="110.0" text="Precio" />
-                                    <TableColumn fx:id="colPosSubtotal" prefWidth="110.0" text="Subtotal" />
-                                </columns>
-                            </TableView>
-                        </children>
-                    </VBox>
+                                        <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                                            <content>
+                                                <FlowPane fx:id="contenedorCuentas" hgap="12.0" vgap="12.0">
+                                                    <padding>
+                                                        <Insets bottom="4.0" left="2.0" right="2.0" top="4.0" />
+                                                    </padding>
+                                                </FlowPane>
+                                            </content>
+                                        </ScrollPane>
+                                    </children>
+                                </VBox>
 
-                    <VBox prefWidth="300.0" spacing="14.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5;">
-                        <padding>
-                            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-                        </padding>
-                        <children>
-                            <Label style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;" text="Resumen de Cobro" />
-                            <Label fx:id="lblSubtotalPos" style="-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 14px;" text="Subtotal: $0.00" />
-                            <Label fx:id="lblTotalPos" style="-fx-text-fill: #00a8ff; -fx-font-size: 24px; -fx-font-weight: bold;" text="Total: $0.00" />
-                            <TextField fx:id="txtPagoRecibido" prefHeight="40.0" promptText="Pago recibido ($)" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
-                            <Label fx:id="lblCambioPos" style="-fx-text-fill: #ffffff; -fx-font-size: 15px; -fx-font-weight: bold;" text="Cambio: $0.00" />
-                            <Button fx:id="btnCobrarPos" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="COBRAR" />
-                            <Button fx:id="btnLimpiarPos" maxWidth="Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="sidebar-button" text="Limpiar Venta" />
-                        </children>
-                    </VBox>
+                                <VBox fx:id="panelFormularioCuenta" managed="false" visible="false" spacing="10.0"
+                                      style="-fx-background-color: rgba(13, 35, 70, 0.92); -fx-background-radius: 18; -fx-border-color: #00a8ff; -fx-border-radius: 18; -fx-border-width: 1.5;">
+                                    <padding>
+                                        <Insets bottom="16.0" left="16.0" right="16.0" top="14.0" />
+                                    </padding>
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <children>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 15px; -fx-font-weight: bold;" text="Nueva Cuenta / Mesa" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label fx:id="lblCodigoAutomatico"
+                                                       style="-fx-background-color: rgba(0, 168, 255, 0.25); -fx-text-fill: #7ce0ff; -fx-font-weight: bold; -fx-padding: 3 10; -fx-background-radius: 8;"
+                                                       text="CTA-0001" />
+                                            </children>
+                                        </HBox>
+
+                                        <TextField fx:id="txtNombreCuenta" prefHeight="36.0" promptText="Nombre del cliente o cuenta"
+                                                   style="-fx-background-color: rgba(220,235,255,0.9); -fx-background-radius: 8; -fx-text-fill: #1e3c72;" />
+
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <TextField fx:id="txtCantidadPersonas" prefHeight="36.0" promptText="Cantidad de personas" HBox.hgrow="ALWAYS"
+                                                           style="-fx-background-color: rgba(220,235,255,0.9); -fx-background-radius: 8; -fx-text-fill: #1e3c72;" />
+                                                <TextField fx:id="txtMesaCuenta" prefHeight="36.0" prefWidth="140.0" promptText="Mesa (ej. M-04)"
+                                                           style="-fx-background-color: rgba(220,235,255,0.9); -fx-background-radius: 8; -fx-text-fill: #1e3c72;" />
+                                            </children>
+                                        </HBox>
+
+                                        <HBox spacing="10.0">
+                                            <children>
+                                                <Button fx:id="btnCrearCuentaEIrMenu" maxWidth="Infinity" mnemonicParsing="false" prefHeight="38.0" HBox.hgrow="ALWAYS"
+                                                        style="-fx-background-color: #16a34a; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;"
+                                                        text="Crear Cuenta e Ir al Menú →" />
+                                                <Button fx:id="btnCancelarFormCuenta" mnemonicParsing="false" prefHeight="38.0"
+                                                        style="-fx-background-color: rgba(255,255,255,0.15); -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 0 14;"
+                                                        text="Cancelar" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="12.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 18; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 18; -fx-border-width: 1.5;" HBox.hgrow="ALWAYS">
+                            <padding>
+                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                            </padding>
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;" text="Consumo Acumulado de la Cuenta" />
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Button fx:id="btnIrAMenuCuenta"
+                                                mnemonicParsing="false"
+                                                prefHeight="36.0"
+                                                style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 14;"
+                                                text="Ir al Menú (+ Artículos)" />
+                                    </children>
+                                </HBox>
+
+                                <TableView fx:id="tablaConsumoCuenta" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colConsumoCodigo" prefWidth="95.0" text="Código" />
+                                        <TableColumn fx:id="colConsumoProducto" prefWidth="210.0" text="Artículo" />
+                                        <TableColumn fx:id="colConsumoCant" prefWidth="70.0" text="Cant." />
+                                        <TableColumn fx:id="colConsumoPrecio" prefWidth="100.0" text="Precio" />
+                                        <TableColumn fx:id="colConsumoSubtotal" prefWidth="110.0" text="Subtotal" />
+                                    </columns>
+                                </TableView>
+
+                                <HBox alignment="CENTER_LEFT" spacing="14.0" style="-fx-background-color: rgba(0,0,0,0.28); -fx-padding: 12 16; -fx-background-radius: 12;">
+                                    <children>
+                                        <VBox spacing="2.0">
+                                            <children>
+                                                <Label style="-fx-text-fill: rgba(255,255,255,0.75); -fx-font-size: 12px;" text="Total Acumulado:" />
+                                                <Label fx:id="lblTotalCuenta" style="-fx-text-fill: #38bdf8; -fx-font-size: 24px; -fx-font-weight: bold;" text="\$0.00" />
+                                            </children>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Button fx:id="btnQuitarConsumo"
+                                                mnemonicParsing="false"
+                                                prefHeight="40.0"
+                                                style="-fx-background-color: rgba(220, 38, 38, 0.75); -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 14;"
+                                                text="Quitar Ítem" />
+                                        <Button fx:id="btnCerrarCuenta"
+                                                mnemonicParsing="false"
+                                                prefHeight="40.0"
+                                                style="-fx-background-color: #16a34a; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 18;"
+                                                text="✓ Cerrar Cuenta" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
                 </HBox>
             </children>
         </VBox>
