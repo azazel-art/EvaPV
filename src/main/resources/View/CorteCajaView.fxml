@@ -6,8 +6,11 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane stylesheets="@../sidebar-button.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Estructura.Controller.CorteCajaController">
@@ -17,12 +20,24 @@
                 <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
             </padding>
             <children>
-                <VBox spacing="2.0">
+                <HBox alignment="CENTER_LEFT" spacing="14.0">
                     <children>
-                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;" text="Corte de Caja" />
-                        <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 13px;" text="Resumen de efectivo, entradas, salidas y cierre de turno" />
+                        <VBox spacing="2.0">
+                            <children>
+                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;" text="Corte de Caja" />
+                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 13px;" text="Resumen de efectivo, entradas, salidas y cierre de turno" />
+                            </children>
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS" />
+
+                        <ImageView fitHeight="56.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../Images/Logo.png" />
+                            </image>
+                        </ImageView>
                     </children>
-                </VBox>
+                </HBox>
 
                 <HBox spacing="18.0">
                     <children>

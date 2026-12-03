@@ -54,11 +54,19 @@
     <center>
         <StackPane fx:id="centerArea" BorderPane.alignment="CENTER">
             <children>
-                <VBox alignment="CENTER">
+                <VBox alignment="CENTER" spacing="28.0">
                     <padding>
-                        <Insets bottom="28.0" left="48.0" right="48.0" top="28.0" />
+                        <Insets bottom="32.0" left="48.0" right="48.0" top="24.0" />
                     </padding>
                     <children>
+                        <!-- LOGO PRINCIPAL CENTRADO ARRIBA DE LOS BOTONES -->
+                        <ImageView fitHeight="110.0" fitWidth="220.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../Images/Logo.png" />
+                            </image>
+                        </ImageView>
+
+                        <!-- CUADRÍCULA DE MÓDULOS -->
                         <GridPane alignment="CENTER" hgap="18.0" vgap="18.0">
                             <columnConstraints>
                                 <ColumnConstraints hgrow="NEVER" minWidth="150.0" prefWidth="175.0" />

@@ -10,9 +10,10 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="650.0" prefWidth="1150.0" stylesheets="@../sidebar-button.css" style="-fx-background-color: radial-gradient(center 50% 50%, radius 100%, #1e3c72 0%, #0a1128 100%);" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="650.0" prefWidth="1150.0" style="-fx-background-color: radial-gradient(center 50% 50%, radius 100%, #1e3c72 0%, #0a1128 100%);" stylesheets="@../sidebar-button.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <center>
         <VBox spacing="20.0" BorderPane.alignment="CENTER">
             <padding>
@@ -32,6 +33,12 @@
                                 <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 13px;" text="Consulta de tickets y registro de devoluciones o reembolsos" />
                             </children>
                         </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <ImageView fitHeight="56.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../Images/Logo.png" />
+                            </image>
+                        </ImageView>
                     </children>
                 </HBox>
 
