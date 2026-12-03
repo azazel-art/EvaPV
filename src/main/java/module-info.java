@@ -12,4 +12,5 @@ module EvaPV {
     exports Estructura.Controller;
     exports Estructura.Model;
     exports Estructura.Servicios;
+    opens Estructura.Servicios to javafx.base;
 }
