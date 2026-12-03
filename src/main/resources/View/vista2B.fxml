@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom right, #000000, #0a192f);" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox alignment="CENTER" spacing="50.0">
+         <children>
+            <ImageView fitHeight="100.0" fitWidth="313.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../../Eva1Stickerf.png" />
+               </image>
+            </ImageView>
+
+            <StackPane maxHeight="420.0" maxWidth="320.0">
+               <children>
+                  <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: rgba(16, 24, 39, 0.7); -fx-background-radius: 20; -fx-border-color: rgba(255, 255, 255, 0.15); -fx-border-radius: 20; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 15, 0, 0, 5);">
+                     <padding>
+                        <Insets bottom="30.0" left="30.0" right="30.0" top="50.0" />
+                     </padding>
+                     <children>
+                        <TextField prefHeight="40.0" promptText="Código de Empleado" style="-fx-background-color: rgba(255,255,255,0.9); -fx-background-radius: 5; -fx-padding: 10;" />
+                        
+                        <Button mnemonicParsing="false" prefHeight="35.0" prefWidth="260.0" style="-fx-background-color: rgba(255, 255, 255, 0.1); -fx-border-color: rgba(255,255,255,0.3); -fx-border-radius: 5; -fx-text-fill: #e2e8f0; -fx-background-radius: 5; -fx-cursor: hand;" text="Buscar empleado" />
+                        
+                        <PasswordField prefHeight="40.0" promptText="Contraseña" style="-fx-background-color: rgba(255,255,255,0.9); -fx-background-radius: 5; -fx-padding: 10;">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </PasswordField>
+                        <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="260.0" style="-fx-background-color: #0284c7; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;" text="INGRESAR">
+                           <VBox.margin>
+                              <Insets top="5.0" />
+                           </VBox.margin>
+                        </Button>
+                        <Hyperlink text="¿Olvidaste tu contraseña?" textFill="#a3a3a3" />
+                     </children>
+                  </VBox>
+               </children>
+            </StackPane>
+         </children>
+      </VBox>
+   </children>
+</StackPane>
