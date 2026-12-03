@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="sideBar" prefWidth="180.0" spacing="6.0" style="-fx-background-color: #000f22;" stylesheets="@../sidebar-button.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets bottom="12.0" left="10.0" right="10.0" top="10.0" />
+    </padding>
+    <children>
+        <Button fx:id="btnToggleMenu" mnemonicParsing="false" prefHeight="40.0" prefWidth="45.0" style="-fx-background-color: transparent; -fx-text-fill: #ffffff; -fx-cursor: hand;" text="☰" />
+
+        <Button fx:id="btnHome" alignment="CENTER_LEFT" graphicTextGap="14.0" maxWidth="Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="sidebar-button" text="Inicio">
+            <graphic>
+                <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../Icons/Home.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </Button>
+
+        <Button fx:id="btnCorteC" alignment="CENTER_LEFT" graphicTextGap="14.0" maxWidth="Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="sidebar-button" text="Corte de Caja">
+            <graphic>
+                <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../Icons/CorteC.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </Button>
+
+        <Button fx:id="btnDevoluciones" alignment="CENTER_LEFT" graphicTextGap="14.0" maxWidth="Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="sidebar-button" text="Devoluciones">
+            <graphic>
+                <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../Icons/Devoluciones.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </Button>
+
+        <Button fx:id="btnPuntoV" alignment="CENTER_LEFT" graphicTextGap="14.0" maxWidth="Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="sidebar-button" text="Punto de Venta">
+            <graphic>
+                <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../Icons/PuntoV.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </Button>
+
+        <Button fx:id="btnInventarios" alignment="CENTER_LEFT" graphicTextGap="14.0" maxWidth="Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="sidebar-button" text="Inventarios">
+            <graphic>
+                <ImageView fx:id="imgSideInventarios" fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true" />
+            </graphic>
+        </Button>
+
+        <Button fx:id="btnGraficas" alignment="CENTER_LEFT" graphicTextGap="14.0" maxWidth="Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="sidebar-button" text="Gráficas">
+            <graphic>
+                <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../Icons/Graficas.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </Button>
+
+        <Button fx:id="btnMenu" alignment="CENTER_LEFT" graphicTextGap="14.0" maxWidth="Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="sidebar-button" text="Menú">
+            <graphic>
+                <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../Icons/Menu.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </Button>
+
+        <Button fx:id="btnVentas" alignment="CENTER_LEFT" graphicTextGap="14.0" maxWidth="Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="sidebar-button" text="Ventas">
+            <graphic>
+                <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../Icons/Ventas.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </Button>
+
+        <Button fx:id="btnProductos" alignment="CENTER_LEFT" graphicTextGap="14.0" maxWidth="Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="sidebar-button" text="Productos">
+            <graphic>
+                <ImageView fx:id="imgSideProductos" fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true" />
+            </graphic>
+        </Button>
+    </children>
+</VBox>
