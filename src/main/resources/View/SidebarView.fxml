@@ -6,8 +6,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="sideBar" prefWidth="180.0" spacing="6.0" style="-fx-background-color: #000f22;" stylesheets="@../sidebar-button.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <padding>
+<VBox fx:id="sideBar" prefWidth="180.0" spacing="6.0" style="-fx-background-color: #000f22;" stylesheets="@../sidebar-button.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Estructura.Controller.SidebarController">    <padding>
         <Insets bottom="12.0" left="10.0" right="10.0" top="10.0" />
     </padding>
     <children>
