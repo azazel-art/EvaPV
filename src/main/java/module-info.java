@@ -1,11 +1,13 @@
-module com.example.evapv {
+module EvaPV {
     requires javafx.controls;
     requires javafx.fxml;
 
-    requires org.controlsfx.controls;
-    requires com.dlsc.formsfx;
-    requires org.kordamp.bootstrapfx.core;
+    exports Estructura;
+    opens Estructura to javafx.fxml;
 
-    opens com.example.evapv to javafx.fxml;
-    exports com.example.evapv;
+    exports Estructura.Controller;
+    opens Estructura.Controller to javafx.fxml;
+
+    exports Estructura.Model;
+    opens Estructura.Model to javafx.fxml, javafx.base;
 }
