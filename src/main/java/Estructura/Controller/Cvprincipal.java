@@ -14,7 +14,8 @@ import java.util.ResourceBundle;
 
 public class Cvprincipal implements Initializable {
 
-    @FXML private StackPane centerArea; // o panelContenido según tu FXML
+    @FXML private StackPane centerArea;
+    @FXML private SidebarController sidebarController;
 
     @FXML private Button btnHome;
     @FXML private Button btnCorteC;
@@ -26,8 +27,20 @@ public class Cvprincipal implements Initializable {
     @FXML private Button btnVentas;
     @FXML private Button btnProductos;
 
+    private Node vistaInicio;
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        if (sidebarController != null) {
+            sidebarController.setPrincipalController(this);
+            // Oculta la barra lateral al iniciar en Home
+            sidebarController.setSidebarVisible(false);
+        }
+
+        if (centerArea != null && !centerArea.getChildren().isEmpty()) {
+            vistaInicio = centerArea.getChildren().get(0);
+        }
+
         configurarBoton(btnHome, "/View/HomeView.fxml");
         configurarBoton(btnCorteC, "/View/CorteCajaView.fxml");
         configurarBoton(btnDevoluciones, "/View/DevolucionesView.fxml");
@@ -38,8 +51,14 @@ public class Cvprincipal implements Initializable {
         configurarBoton(btnProductos, "/View/ProductosView.fxml");
 
         if (btnVentas != null) {
-            btnVentas.setOnAction(e -> mostrarAlerta(Alert.AlertType.INFORMATION,
-                    "Ventas", "Aún no se ha creado VentasView.fxml en /View/."));
+            btnVentas.setOnAction(e -> {
+                if (getClass().getResource("/View/VentasView.fxml") != null) {
+                    cambiarVista("/View/VentasView.fxml");
+                } else {
+                    mostrarAlerta(Alert.AlertType.INFORMATION,
+                            "Ventas", "Aún no se ha creado VentasView.fxml en /View/.");
+                }
+            });
         }
     }
 
@@ -51,13 +70,27 @@ public class Cvprincipal implements Initializable {
 
     public void cambiarVista(String fxmlPath) {
         try {
+            boolean esHome = "/View/HomeView.fxml".equals(fxmlPath);
+
+            if (sidebarController != null) {
+                sidebarController.setSidebarVisible(!esHome);
+            }
+
+            if (esHome && vistaInicio != null && centerArea != null) {
+                centerArea.getChildren().setAll(vistaInicio);
+                return;
+            }
+
             URL url = getClass().getResource(fxmlPath);
             if (url == null) {
                 mostrarAlerta(Alert.AlertType.WARNING, "Vista no encontrada",
                         "No se encontró " + fxmlPath + " en src/main/resources.");
                 return;
             }
-            Node vista = FXMLLoader.load(url);
+
+            FXMLLoader loader = new FXMLLoader(url);
+            Node vista = loader.load();
+
             if (centerArea != null) {
                 centerArea.getChildren().setAll(vista);
             }

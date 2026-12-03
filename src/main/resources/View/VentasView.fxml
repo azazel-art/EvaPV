@@ -13,9 +13,6 @@
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane prefHeight="650.0" prefWidth="1150.0" stylesheets="@../sidebar-button.css" style="-fx-background-color: radial-gradient(center 50% 50%, radius 100%, #1e3c72 0%, #0a1128 100%);" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <left>
-        <fx:include source="SidebarView.fxml" BorderPane.alignment="CENTER" />
-    </left>
     <center>
         <VBox spacing="20.0" BorderPane.alignment="CENTER">
             <padding>

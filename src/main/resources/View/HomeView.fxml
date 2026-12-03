@@ -47,142 +47,146 @@
         </HBox>
     </top>
 
+    <left>
+        <fx:include fx:id="sidebar" source="SidebarView.fxml" BorderPane.alignment="CENTER" />
+    </left>
+
     <center>
-        <VBox alignment="CENTER" BorderPane.alignment="CENTER">
-            <padding>
-                <Insets bottom="28.0" left="48.0" right="48.0" top="28.0" />
-            </padding>
+        <StackPane fx:id="centerArea" BorderPane.alignment="CENTER">
             <children>
-                <GridPane alignment="CENTER" hgap="18.0" vgap="18.0">
-                    <columnConstraints>
-                        <ColumnConstraints hgrow="NEVER" minWidth="150.0" prefWidth="175.0" />
-                        <ColumnConstraints hgrow="NEVER" minWidth="150.0" prefWidth="175.0" />
-                        <ColumnConstraints hgrow="NEVER" minWidth="150.0" prefWidth="175.0" />
-                        <ColumnConstraints hgrow="NEVER" minWidth="150.0" prefWidth="175.0" />
-                    </columnConstraints>
-                    <rowConstraints>
-                        <RowConstraints minHeight="115.0" prefHeight="135.0" vgrow="NEVER" />
-                        <RowConstraints minHeight="115.0" prefHeight="135.0" vgrow="NEVER" />
-                    </rowConstraints>
+                <VBox alignment="CENTER">
+                    <padding>
+                        <Insets bottom="28.0" left="48.0" right="48.0" top="28.0" />
+                    </padding>
                     <children>
-                        <Button fx:id="btnCorteC" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" styleClass="sidebar-button" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                            <graphic>
-                                <VBox alignment="CENTER" spacing="8.0">
-                                    <children>
-                                        <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
-                                            <image>
-                                                <Image url="@../Icons/CorteC.png" />
-                                            </image>
-                                        </ImageView>
-                                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Corte de Caja" />
-                                    </children>
-                                </VBox>
-                            </graphic>
-                        </Button>
+                        <GridPane alignment="CENTER" hgap="18.0" vgap="18.0">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="NEVER" minWidth="150.0" prefWidth="175.0" />
+                                <ColumnConstraints hgrow="NEVER" minWidth="150.0" prefWidth="175.0" />
+                                <ColumnConstraints hgrow="NEVER" minWidth="150.0" prefWidth="175.0" />
+                                <ColumnConstraints hgrow="NEVER" minWidth="150.0" prefWidth="175.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints minHeight="115.0" prefHeight="135.0" vgrow="NEVER" />
+                                <RowConstraints minHeight="115.0" prefHeight="135.0" vgrow="NEVER" />
+                            </rowConstraints>
+                            <children>
+                                <Button fx:id="btnCorteC" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" styleClass="sidebar-button" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <graphic>
+                                        <VBox alignment="CENTER" spacing="8.0">
+                                            <children>
+                                                <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../Icons/CorteC.png" />
+                                                    </image>
+                                                </ImageView>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Corte de Caja" />
+                                            </children>
+                                        </VBox>
+                                    </graphic>
+                                </Button>
 
-                        <Button fx:id="btnDevoluciones" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" styleClass="sidebar-button" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                            <graphic>
-                                <VBox alignment="CENTER" spacing="8.0">
-                                    <children>
-                                        <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
-                                            <image>
-                                                <Image url="@../Icons/Devoluciones.png" />
-                                            </image>
-                                        </ImageView>
-                                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Devoluciones" />
-                                    </children>
-                                </VBox>
-                            </graphic>
-                        </Button>
+                                <Button fx:id="btnDevoluciones" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" styleClass="sidebar-button" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <graphic>
+                                        <VBox alignment="CENTER" spacing="8.0">
+                                            <children>
+                                                <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../Icons/Devoluciones.png" />
+                                                    </image>
+                                                </ImageView>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Devoluciones" />
+                                            </children>
+                                        </VBox>
+                                    </graphic>
+                                </Button>
 
-                        <Button fx:id="btnPuntoV" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" styleClass="sidebar-button" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" GridPane.columnIndex="2" GridPane.rowIndex="0">
-                            <graphic>
-                                <VBox alignment="CENTER" spacing="8.0">
-                                    <children>
-                                        <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
-                                            <image>
-                                                <Image url="@../Icons/PuntoV.png" />
-                                            </image>
-                                        </ImageView>
-                                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Punto de Venta" />
-                                    </children>
-                                </VBox>
-                            </graphic>
-                        </Button>
+                                <Button fx:id="btnPuntoV" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" styleClass="sidebar-button" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                    <graphic>
+                                        <VBox alignment="CENTER" spacing="8.0">
+                                            <children>
+                                                <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../Icons/PuntoV.png" />
+                                                    </image>
+                                                </ImageView>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Punto de Venta" />
+                                            </children>
+                                        </VBox>
+                                    </graphic>
+                                </Button>
 
-                        <Button fx:id="btnInventarios" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" styleClass="sidebar-button" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" GridPane.columnIndex="3" GridPane.rowIndex="0">
-                            <graphic>
-                                <VBox alignment="CENTER" spacing="8.0">
-                                    <children>
-                                        <ImageView fx:id="imgInventarios" fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
-                                            <!-- Pon aquí la ruta de tu ícono: <Image url="@../Icons/Inventario.png" /> -->
-                                        </ImageView>
-                                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Inventarios" />
-                                    </children>
-                                </VBox>
-                            </graphic>
-                        </Button>
+                                <Button fx:id="btnInventarios" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" styleClass="sidebar-button" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                    <graphic>
+                                        <VBox alignment="CENTER" spacing="8.0">
+                                            <children>
+                                                <ImageView fx:id="imgInventarios" fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true" />
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Inventarios" />
+                                            </children>
+                                        </VBox>
+                                    </graphic>
+                                </Button>
 
-                        <Button fx:id="btnGraficas" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" styleClass="sidebar-button" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                            <graphic>
-                                <VBox alignment="CENTER" spacing="8.0">
-                                    <children>
-                                        <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
-                                            <image>
-                                                <Image url="@../Icons/Graficas.png" />
-                                            </image>
-                                        </ImageView>
-                                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Gráficas" />
-                                    </children>
-                                </VBox>
-                            </graphic>
-                        </Button>
+                                <Button fx:id="btnGraficas" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" styleClass="sidebar-button" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <graphic>
+                                        <VBox alignment="CENTER" spacing="8.0">
+                                            <children>
+                                                <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../Icons/Graficas.png" />
+                                                    </image>
+                                                </ImageView>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Gráficas" />
+                                            </children>
+                                        </VBox>
+                                    </graphic>
+                                </Button>
 
-                        <Button fx:id="btnMenu" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" styleClass="sidebar-button" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                            <graphic>
-                                <VBox alignment="CENTER" spacing="8.0">
-                                    <children>
-                                        <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
-                                            <image>
-                                                <Image url="@../Icons/Menu.png" />
-                                            </image>
-                                        </ImageView>
-                                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Menú" />
-                                    </children>
-                                </VBox>
-                            </graphic>
-                        </Button>
+                                <Button fx:id="btnMenu" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" styleClass="sidebar-button" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <graphic>
+                                        <VBox alignment="CENTER" spacing="8.0">
+                                            <children>
+                                                <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../Icons/Menu.png" />
+                                                    </image>
+                                                </ImageView>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Menú" />
+                                            </children>
+                                        </VBox>
+                                    </graphic>
+                                </Button>
 
-                        <Button fx:id="btnVentas" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" styleClass="sidebar-button" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" GridPane.columnIndex="2" GridPane.rowIndex="1">
-                            <graphic>
-                                <VBox alignment="CENTER" spacing="8.0">
-                                    <children>
-                                        <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
-                                            <image>
-                                                <Image url="@../Icons/Ventas.png" />
-                                            </image>
-                                        </ImageView>
-                                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Ventas" />
-                                    </children>
-                                </VBox>
-                            </graphic>
-                        </Button>
+                                <Button fx:id="btnVentas" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" styleClass="sidebar-button" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                    <graphic>
+                                        <VBox alignment="CENTER" spacing="8.0">
+                                            <children>
+                                                <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../Icons/Ventas.png" />
+                                                    </image>
+                                                </ImageView>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Ventas" />
+                                            </children>
+                                        </VBox>
+                                    </graphic>
+                                </Button>
 
-                        <Button fx:id="btnProductos" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" styleClass="sidebar-button" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" GridPane.columnIndex="3" GridPane.rowIndex="1">
-                            <graphic>
-                                <VBox alignment="CENTER" spacing="8.0">
-                                    <children>
-                                        <ImageView fx:id="imgProductos" fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
-                                            <!-- Pon aquí la ruta de tu ícono: <Image url="@../Icons/Productos.png" /> -->
-                                        </ImageView>
-                                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Productos" />
-                                    </children>
-                                </VBox>
-                            </graphic>
-                        </Button>
+                                <Button fx:id="btnProductos" maxHeight="Infinity" maxWidth="Infinity" mnemonicParsing="false" style="-fx-background-color: rgba(255, 255, 255, 0.08); -fx-background-radius: 16; -fx-border-color: rgba(255, 255, 255, 0.25); -fx-border-radius: 16; -fx-border-width: 1.5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 6);" styleClass="sidebar-button" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                                    <graphic>
+                                        <VBox alignment="CENTER" spacing="8.0">
+                                            <children>
+                                                <ImageView fx:id="imgProductos" fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true" />
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;" text="Productos" />
+                                            </children>
+                                        </VBox>
+                                    </graphic>
+                                </Button>
+                            </children>
+                        </GridPane>
                     </children>
-                </GridPane>
+                </VBox>
             </children>
-        </VBox>
+        </StackPane>
     </center>
 </BorderPane>

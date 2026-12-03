@@ -6,37 +6,23 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="650.0" prefWidth="1150.0" stylesheets="@../sidebar-button.css" style="-fx-background-color: radial-gradient(center 50% 50%, radius 100%, #1e3c72 0%, #0a1128 100%);" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <left>
-        <fx:include source="SidebarView.fxml" BorderPane.alignment="CENTER" />
-    </left>
+<BorderPane stylesheets="@../sidebar-button.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Estructura.Controller.CorteCajaController">
     <center>
         <VBox spacing="20.0" BorderPane.alignment="CENTER">
             <padding>
                 <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
             </padding>
             <children>
-                <HBox alignment="CENTER_LEFT" spacing="14.0">
+                <VBox spacing="2.0">
                     <children>
-                        <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
-                            <image>
-                                <Image url="@../Icons/CorteC.png" />
-                            </image>
-                        </ImageView>
-                        <VBox spacing="2.0">
-                            <children>
-                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;" text="Corte de Caja" />
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 13px;" text="Resumen de efectivo, entradas, salidas y cierre de turno" />
-                            </children>
-                        </VBox>
+                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;" text="Corte de Caja" />
+                        <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 13px;" text="Resumen de efectivo, entradas, salidas y cierre de turno" />
                     </children>
-                </HBox>
+                </VBox>
 
                 <HBox spacing="18.0">
                     <children>
@@ -46,7 +32,7 @@
                             </padding>
                             <children>
                                 <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;" text="FONDO INICIAL" />
-                                <Label fx:id="lblFondoInicial" style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="$0.00" />
+                                <Label fx:id="lblFondoInicial" style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="0.00" />
                             </children>
                         </VBox>
                         <VBox spacing="6.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 16; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 16; -fx-border-width: 1.5;" HBox.hgrow="ALWAYS">
@@ -55,7 +41,7 @@
                             </padding>
                             <children>
                                 <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;" text="TOTAL VENTAS" />
-                                <Label fx:id="lblTotalVentasCorte" style="-fx-text-fill: #00a8ff; -fx-font-size: 20px; -fx-font-weight: bold;" text="$0.00" />
+                                <Label fx:id="lblTotalVentasCorte" style="-fx-text-fill: #00a8ff; -fx-font-size: 20px; -fx-font-weight: bold;" text="0.00" />
                             </children>
                         </VBox>
                         <VBox spacing="6.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 16; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 16; -fx-border-width: 1.5;" HBox.hgrow="ALWAYS">
@@ -64,7 +50,7 @@
                             </padding>
                             <children>
                                 <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;" text="EFECTIVO ESPERADO" />
-                                <Label fx:id="lblEfectivoEsperado" style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="$0.00" />
+                                <Label fx:id="lblEfectivoEsperado" style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="0.00" />
                             </children>
                         </VBox>
                     </children>
