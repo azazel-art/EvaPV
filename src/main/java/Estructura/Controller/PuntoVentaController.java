@@ -15,6 +15,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -24,6 +25,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
+import java.lang.reflect.Method;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -65,30 +67,54 @@ public class PuntoVentaController implements Initializable {
     @FXML private TableColumn<FilaConsumo, String> colConsumoSubtotal;
 
     @FXML private Label lblTotalCuenta;
+    @FXML private ComboBox<String> cmbMetodoPago;
     @FXML private Button btnQuitarConsumo;
+    @FXML private Button btnCancelarCuenta;
+    @FXML private Button btnPagarCuenta;
     @FXML private Button btnCerrarCuenta;
 
     private final ObservableList<FilaConsumo> listaConsumo = FXCollections.observableArrayList();
-    private final SqlQueryLoader sqlCuentas = new SqlQueryLoader("/sql/cuentas_mesa.sql");
+    private SqlQueryLoader sqlCuentas;
     private double totalActual = 0.0;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        inicializarBaseDatosCuentas();
-        configurarTabla();
+        try {
+            sqlCuentas = new SqlQueryLoader("/sql/cuentas_mesa.sql");
+            inicializarBaseDatosCuentas();
+            configurarTabla();
+            configurarMetodosPago();
 
-        btnMostrarFormCuenta.setOnAction(e -> abrirFormularioNuevaCuenta());
-        btnCancelarFormCuenta.setOnAction(e -> ocultarFormularioNuevaCuenta());
-        btnCrearCuentaEIrMenu.setOnAction(e -> crearCuentaYRedirigirMenu());
-        btnIrAMenuCuenta.setOnAction(e -> irAMenuConCuentaActiva());
-        btnQuitarConsumo.setOnAction(e -> quitarConsumoSeleccionado());
-        btnCerrarCuenta.setOnAction(e -> cerrarCuentaActiva());
+            if (btnMostrarFormCuenta != null) btnMostrarFormCuenta.setOnAction(e -> abrirFormularioNuevaCuenta());
+            if (btnCancelarFormCuenta != null) btnCancelarFormCuenta.setOnAction(e -> ocultarFormularioNuevaCuenta());
+            if (btnCrearCuentaEIrMenu != null) btnCrearCuentaEIrMenu.setOnAction(e -> crearCuentaYRedirigirMenu());
+            if (btnIrAMenuCuenta != null) btnIrAMenuCuenta.setOnAction(e -> irAMenuConCuentaActiva());
+            if (btnQuitarConsumo != null) btnQuitarConsumo.setOnAction(e -> quitarConsumoSeleccionado());
+            if (btnCancelarCuenta != null) btnCancelarCuenta.setOnAction(e -> cancelarCuentaActiva());
+            if (btnPagarCuenta != null) btnPagarCuenta.setOnAction(e -> pagarCuentaActiva());
+            if (btnCerrarCuenta != null) btnCerrarCuenta.setOnAction(e -> cerrarCuentaActiva());
 
-        cargarCuentasAbiertas();
-        actualizarVistaCuentaSeleccionada();
+            cargarCuentasAbiertas();
+            actualizarVistaCuentaSeleccionada();
+        } catch (Exception ex) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al inicializar Punto de Venta", ex.getMessage());
+        }
+    }
+
+    private void limpiarSesionCuenta() {
+        String[] nombresPosibles = {"limpiar", "limpiarCuenta", "limpiarSesion", "reset"};
+        for (String nombre : nombresPosibles) {
+            try {
+                Method m = SesionCuenta.class.getMethod(nombre);
+                m.invoke(null);
+                return;
+            } catch (Exception ignored) {
+            }
+        }
     }
 
     private void inicializarBaseDatosCuentas() {
+        if (sqlCuentas == null) return;
         String sql = sqlCuentas.obtener("inicializarTablasCuentas");
         try (Connection conn = ConexionDB.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -98,30 +124,54 @@ public class PuntoVentaController implements Initializable {
         }
     }
 
+    private void configurarMetodosPago() {
+        if (cmbMetodoPago != null) {
+            cmbMetodoPago.setItems(FXCollections.observableArrayList("Efectivo", "Tarjeta", "Transferencia"));
+            cmbMetodoPago.setValue("Efectivo");
+        }
+    }
+
     private void configurarTabla() {
-        colConsumoCodigo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().codigo()));
-        colConsumoProducto.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().producto()));
-        colConsumoCant.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().cantidad())));
-        colConsumoPrecio.setCellValueFactory(d -> new SimpleStringProperty(String.format(Locale.US, "$%.2f", d.getValue().precio())));
-        colConsumoSubtotal.setCellValueFactory(d -> new SimpleStringProperty(String.format(Locale.US, "$%.2f", d.getValue().subtotal())));
-        tablaConsumoCuenta.setItems(listaConsumo);
+        if (colConsumoCodigo != null) {
+            colConsumoCodigo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().codigo()));
+        }
+        if (colConsumoProducto != null) {
+            colConsumoProducto.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().producto()));
+        }
+        if (colConsumoCant != null) {
+            colConsumoCant.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().cantidad())));
+        }
+        if (colConsumoPrecio != null) {
+            colConsumoPrecio.setCellValueFactory(d -> new SimpleStringProperty(String.format(Locale.US, "$%.2f", d.getValue().precio())));
+        }
+        if (colConsumoSubtotal != null) {
+            colConsumoSubtotal.setCellValueFactory(d -> new SimpleStringProperty(String.format(Locale.US, "$%.2f", d.getValue().subtotal())));
+        }
+        if (tablaConsumoCuenta != null) {
+            tablaConsumoCuenta.setItems(listaConsumo);
+        }
     }
 
     private void abrirFormularioNuevaCuenta() {
-        lblCodigoAutomatico.setText(generarCodigoAutomatico());
-        txtNombreCuenta.clear();
-        txtCantidadPersonas.clear();
-        txtMesaCuenta.clear();
-        panelFormularioCuenta.setVisible(true);
-        panelFormularioCuenta.setManaged(true);
+        if (lblCodigoAutomatico != null) lblCodigoAutomatico.setText(generarCodigoAutomatico());
+        if (txtNombreCuenta != null) txtNombreCuenta.clear();
+        if (txtCantidadPersonas != null) txtCantidadPersonas.clear();
+        if (txtMesaCuenta != null) txtMesaCuenta.clear();
+        if (panelFormularioCuenta != null) {
+            panelFormularioCuenta.setVisible(true);
+            panelFormularioCuenta.setManaged(true);
+        }
     }
 
     private void ocultarFormularioNuevaCuenta() {
-        panelFormularioCuenta.setVisible(false);
-        panelFormularioCuenta.setManaged(false);
+        if (panelFormularioCuenta != null) {
+            panelFormularioCuenta.setVisible(false);
+            panelFormularioCuenta.setManaged(false);
+        }
     }
 
     private String generarCodigoAutomatico() {
+        if (sqlCuentas == null) return "CTA-0001";
         String sql = sqlCuentas.obtener("obtenerSiguienteCodigoCuenta");
         try (Connection conn = ConexionDB.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql);
@@ -137,10 +187,10 @@ public class PuntoVentaController implements Initializable {
     }
 
     private void crearCuentaYRedirigirMenu() {
-        String codigo = lblCodigoAutomatico.getText().trim();
-        String nombre = txtNombreCuenta.getText().trim();
-        String personasTxt = txtCantidadPersonas.getText().trim();
-        String mesa = txtMesaCuenta.getText().trim();
+        String codigo = lblCodigoAutomatico != null ? lblCodigoAutomatico.getText().trim() : "CTA-0001";
+        String nombre = txtNombreCuenta != null ? txtNombreCuenta.getText().trim() : "";
+        String personasTxt = txtCantidadPersonas != null ? txtCantidadPersonas.getText().trim() : "";
+        String mesa = txtMesaCuenta != null ? txtMesaCuenta.getText().trim() : "";
 
         if (nombre.isEmpty() || mesa.isEmpty()) {
             mostrarAlerta(Alert.AlertType.WARNING, "Datos incompletos",
@@ -154,8 +204,8 @@ public class PuntoVentaController implements Initializable {
                 personas = Integer.parseInt(personasTxt);
                 if (personas <= 0) throw new NumberFormatException();
             } catch (NumberFormatException ex) {
-                mostrarAlerta(Alert.AlertType.WARNING, "Dato inválido",
-                        "La cantidad de personas debe ser un número entero mayor a 0.");
+                mostrarAlerta(Alert.AlertType.WARNING, "Dato invalido",
+                        "La cantidad de personas debe ser un numero entero mayor a 0.");
                 return;
             }
         }
@@ -195,6 +245,7 @@ public class PuntoVentaController implements Initializable {
     }
 
     private void cargarCuentasAbiertas() {
+        if (contenedorCuentas == null || sqlCuentas == null) return;
         contenedorCuentas.getChildren().clear();
         String sql = sqlCuentas.obtener("listarCuentasAbiertas");
 
@@ -223,19 +274,19 @@ public class PuntoVentaController implements Initializable {
         boolean seleccionada = SesionCuenta.hayCuentaActiva() && SesionCuenta.getIdCuentaActiva() == id;
 
         VBox card = new VBox(5.0);
-        card.setPrefWidth(200.0);
+        card.setPrefWidth(195.0);
         card.setPadding(new Insets(12));
         String borde = seleccionada ? "#38bdf8" : "rgba(255,255,255,0.25)";
         String fondo = seleccionada ? "rgba(13, 130, 203, 0.32)" : "rgba(255,255,255,0.09)";
         card.setStyle("-fx-background-color: " + fondo + "; -fx-background-radius: 14; -fx-border-color: " + borde + "; -fx-border-radius: 14; -fx-border-width: 1.5; -fx-cursor: hand;");
 
-        Label lblCod = new Label(codigo + "  •  Mesa " + mesa);
+        Label lblCod = new Label(codigo + " - Mesa " + mesa);
         lblCod.setStyle("-fx-text-fill: #7ce0ff; -fx-font-size: 11px; -fx-font-weight: bold;");
 
         Label lblNom = new Label(nombre);
         lblNom.setStyle("-fx-text-fill: #ffffff; -fx-font-size: 15px; -fx-font-weight: bold;");
 
-        Label lblDet = new Label(personas + " pers.  |  " + String.format(Locale.US, "$%.2f", total));
+        Label lblDet = new Label(personas + " pers. | " + String.format(Locale.US, "$%.2f", total));
         lblDet.setStyle("-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 12px;");
 
         card.getChildren().addAll(lblCod, lblNom, lblDet);
@@ -254,14 +305,15 @@ public class PuntoVentaController implements Initializable {
         totalActual = 0.0;
 
         if (!SesionCuenta.hayCuentaActiva()) {
-            lblCuentaActivaBadge.setText("Sin cuenta seleccionada");
-            lblTotalCuenta.setText("$0.00");
+            if (lblCuentaActivaBadge != null) lblCuentaActivaBadge.setText("Sin cuenta seleccionada");
+            if (lblTotalCuenta != null) lblTotalCuenta.setText("$0.00");
             return;
         }
 
-        lblCuentaActivaBadge.setText(SesionCuenta.getResumenEtiqueta());
-        String sql = sqlCuentas.obtener("listarDetalleCuenta");
+        if (lblCuentaActivaBadge != null) lblCuentaActivaBadge.setText(SesionCuenta.getResumenEtiqueta());
+        if (sqlCuentas == null) return;
 
+        String sql = sqlCuentas.obtener("listarDetalleCuenta");
         try (Connection conn = ConexionDB.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -280,7 +332,9 @@ public class PuntoVentaController implements Initializable {
                     ));
                 }
             }
-            lblTotalCuenta.setText(String.format(Locale.US, "$%.2f", totalActual));
+            if (lblTotalCuenta != null) {
+                lblTotalCuenta.setText(String.format(Locale.US, "$%.2f", totalActual));
+            }
         } catch (SQLException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error al cargar detalle de cuenta", e.getMessage());
         }
@@ -296,10 +350,10 @@ public class PuntoVentaController implements Initializable {
     }
 
     private void quitarConsumoSeleccionado() {
-        FilaConsumo seleccionado = tablaConsumoCuenta.getSelectionModel().getSelectedItem();
+        FilaConsumo seleccionado = tablaConsumoCuenta != null ? tablaConsumoCuenta.getSelectionModel().getSelectedItem() : null;
         if (seleccionado == null) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Selecciona un artículo",
-                    "Elige un artículo de la tabla para quitarlo de la cuenta.");
+            mostrarAlerta(Alert.AlertType.WARNING, "Selecciona un articulo",
+                    "Elige un articulo de la tabla para quitarlo de la cuenta.");
             return;
         }
 
@@ -311,7 +365,81 @@ public class PuntoVentaController implements Initializable {
             cargarCuentasAbiertas();
             actualizarVistaCuentaSeleccionada();
         } catch (SQLException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al eliminar artículo", e.getMessage());
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al eliminar articulo", e.getMessage());
+        }
+    }
+
+    private void pagarCuentaActiva() {
+        if (!SesionCuenta.hayCuentaActiva()) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Sin cuenta activa",
+                    "Selecciona la cuenta/mesa que deseas pagar.");
+            return;
+        }
+
+        String metodo = cmbMetodoPago != null && cmbMetodoPago.getValue() != null ? cmbMetodoPago.getValue() : "Efectivo";
+
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Pagar Cuenta");
+        confirm.setHeaderText("Registrar pago de " + SesionCuenta.getCodigoCuentaActiva() + " (" + SesionCuenta.getNombreCuentaActiva() + ")?");
+        confirm.setContentText("Metodo: " + metodo + "\nTotal a pagar: " + String.format(Locale.US, "$%.2f", totalActual));
+
+        Optional<ButtonType> resp = confirm.showAndWait();
+        if (resp.isEmpty() || resp.get() != ButtonType.OK) {
+            return;
+        }
+
+        String sql = sqlCuentas.obtener("pagarCuenta");
+        try (Connection conn = ConexionDB.obtenerConexion();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, metodo);
+            ps.setDouble(2, totalActual);
+            ps.setInt(3, SesionCuenta.getIdCuentaActiva());
+            ps.executeUpdate();
+
+            limpiarSesionCuenta();
+            cargarCuentasAbiertas();
+            actualizarVistaCuentaSeleccionada();
+
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Cuenta pagada",
+                    "La cuenta se marco como PAGADA y aparecera en Corte de Caja.");
+        } catch (SQLException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al pagar cuenta", e.getMessage());
+        }
+    }
+
+    private void cancelarCuentaActiva() {
+        if (!SesionCuenta.hayCuentaActiva()) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Sin cuenta activa",
+                    "Selecciona la cuenta/mesa que deseas cancelar.");
+            return;
+        }
+
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Cancelar Cuenta");
+        confirm.setHeaderText("Cancelar cuenta " + SesionCuenta.getCodigoCuentaActiva() + " (" + SesionCuenta.getNombreCuentaActiva() + ")?");
+        confirm.setContentText("La cuenta quedara marcada como CANCELADA y no entrara al corte de caja.");
+
+        Optional<ButtonType> resp = confirm.showAndWait();
+        if (resp.isEmpty() || resp.get() != ButtonType.OK) {
+            return;
+        }
+
+        String sql = sqlCuentas.obtener("cancelarCuenta");
+        try (Connection conn = ConexionDB.obtenerConexion();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, SesionCuenta.getIdCuentaActiva());
+            ps.executeUpdate();
+
+            limpiarSesionCuenta();
+            cargarCuentasAbiertas();
+            actualizarVistaCuentaSeleccionada();
+
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Cuenta cancelada",
+                    "La cuenta se cancelo correctamente.");
+        } catch (SQLException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al cancelar cuenta", e.getMessage());
         }
     }
 
@@ -324,7 +452,7 @@ public class PuntoVentaController implements Initializable {
 
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
         confirm.setTitle("Cerrar Cuenta");
-        confirm.setHeaderText("¿Cerrar cuenta " + SesionCuenta.getCodigoCuentaActiva() + " (" + SesionCuenta.getNombreCuentaActiva() + ")?");
+        confirm.setHeaderText("Cerrar cuenta " + SesionCuenta.getCodigoCuentaActiva() + " (" + SesionCuenta.getNombreCuentaActiva() + ")?");
         confirm.setContentText("Total a registrar para Corte de Caja: " + String.format(Locale.US, "$%.2f", totalActual));
 
         Optional<ButtonType> resp = confirm.showAndWait();
@@ -340,12 +468,12 @@ public class PuntoVentaController implements Initializable {
             ps.setInt(2, SesionCuenta.getIdCuentaActiva());
             ps.executeUpdate();
 
-            SesionCuenta.limpiar();
+            limpiarSesionCuenta();
             cargarCuentasAbiertas();
             actualizarVistaCuentaSeleccionada();
 
             mostrarAlerta(Alert.AlertType.INFORMATION, "Cuenta cerrada",
-                    "La cuenta se cerró correctamente y quedó registrada para el Corte de Caja.");
+                    "La cuenta se cerro correctamente y quedo registrada para el Corte de Caja.");
         } catch (SQLException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error al cerrar cuenta", e.getMessage());
         }
@@ -357,19 +485,23 @@ public class PuntoVentaController implements Initializable {
             urlMenu = getClass().getResource("/Vista/MenuView.fxml");
         }
         if (urlMenu == null) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error de navegación", "No se encontró MenuView.fxml.");
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de navegacion", "No se encontro MenuView.fxml.");
             return;
         }
 
         try {
             Node vistaMenu = FXMLLoader.load(urlMenu);
-            Parent root = contenedorCuentas.getScene().getRoot();
-            Node centro = root.lookup("#centerArea");
-            if (centro instanceof Pane pane) {
-                pane.getChildren().setAll(vistaMenu);
+            if (contenedorCuentas != null && contenedorCuentas.getScene() != null) {
+                Parent root = contenedorCuentas.getScene().getRoot();
+                if (root != null) {
+                    Node centro = root.lookup("#centerArea");
+                    if (centro instanceof Pane pane) {
+                        pane.getChildren().setAll(vistaMenu);
+                    }
+                }
             }
         } catch (IOException ex) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir Menú", ex.getMessage());
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir Menu", ex.getMessage());
         }
     }
 

@@ -8,10 +8,24 @@ CREATE TABLE dbo.Cuentas_Mesa (
                                   cantidad_Personas INT NOT NULL DEFAULT 1,
                                   mesa VARCHAR(30) NOT NULL,
                                   estado VARCHAR(20) NOT NULL DEFAULT 'ABIERTA',
+                                  metodo_Pago VARCHAR(30) NULL,
                                   total_Cuenta DECIMAL(10,2) NOT NULL DEFAULT 0.00,
                                   fecha_Apertura DATETIME NOT NULL DEFAULT GETDATE(),
-                                  fecha_Cierre DATETIME NULL
+                                  fecha_Cierre DATETIME NULL,
+                                  id_Corte INT NULL
 );
+END
+ELSE
+BEGIN
+    IF COL_LENGTH('dbo.Cuentas_Mesa', 'metodo_Pago') IS NULL
+BEGIN
+ALTER TABLE dbo.Cuentas_Mesa ADD metodo_Pago VARCHAR(30) NULL;
+END;
+
+    IF COL_LENGTH('dbo.Cuentas_Mesa', 'id_Corte') IS NULL
+BEGIN
+ALTER TABLE dbo.Cuentas_Mesa ADD id_Corte INT NULL;
+END;
 END;
 
 IF OBJECT_ID('dbo.Detalle_Cuenta', 'U') IS NULL
@@ -75,9 +89,24 @@ VALUES (?, ?, ?, ?, ?);
 DELETE FROM dbo.Detalle_Cuenta
 WHERE id_Detalle = ?;
 
+-- @name: pagarCuenta
+UPDATE dbo.Cuentas_Mesa
+SET estado = 'PAGADA',
+    metodo_Pago = ?,
+    total_Cuenta = ?,
+    fecha_Cierre = GETDATE()
+WHERE id_Cuenta = ?;
+
 -- @name: cerrarCuenta
 UPDATE dbo.Cuentas_Mesa
 SET estado = 'CERRADA',
+    metodo_Pago = COALESCE(metodo_Pago, 'Efectivo'),
     total_Cuenta = ?,
+    fecha_Cierre = GETDATE()
+WHERE id_Cuenta = ?;
+
+-- @name: cancelarCuenta
+UPDATE dbo.Cuentas_Mesa
+SET estado = 'CANCELADA',
     fecha_Cierre = GETDATE()
 WHERE id_Cuenta = ?;

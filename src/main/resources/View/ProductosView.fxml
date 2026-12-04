@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -13,18 +14,19 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="650.0" prefWidth="1150.0"
+<BorderPane prefHeight="660.0" prefWidth="1180.0"
             style="-fx-background-color: radial-gradient(center 50% 50%, radius 100%, #1e3c72 0%, #0a1128 100%);"
             stylesheets="@../sidebar-button.css"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="Estructura.Controller.ProductosController">
     <center>
-        <VBox spacing="20.0" BorderPane.alignment="CENTER">
+        <VBox spacing="18.0" BorderPane.alignment="CENTER">
             <padding>
-                <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
+                <Insets bottom="22.0" left="26.0" right="26.0" top="22.0" />
             </padding>
             <children>
+                <!-- ENCABEZADO -->
                 <HBox alignment="CENTER_LEFT" spacing="12.0">
                     <children>
                         <ImageView fx:id="imgHeaderProductos" fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true" />
@@ -38,26 +40,11 @@
                                                text="Sección: General" />
                                     </children>
                                 </HBox>
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 13px;" text="Registro, edición y catálogo general de artículos y categorías" />
+                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 13px;" text="Registro, control de stock por unidad/pack y catálogo por categoría" />
                             </children>
                         </VBox>
                         <Region HBox.hgrow="ALWAYS" />
-                        <Button fx:id="btnAgregarACuenta"
-                                mnemonicParsing="false"
-                                prefHeight="38.0"
-                                style="-fx-background-color: #16a34a; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 14;"
-                                text="+ Agregar a Cuenta Activa" />
-                        <Button fx:id="btnVolverCuenta"
-                                mnemonicParsing="false"
-                                prefHeight="38.0"
-                                style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 14;"
-                                text="Ver Cuenta / Cobrar" />
-                        <Button fx:id="btnVolverMenu"
-                                mnemonicParsing="false"
-                                prefHeight="38.0"
-                                style="-fx-background-color: rgba(255,255,255,0.12); -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.3); -fx-border-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 14;"
-                                text="← Volver a Menú" />
-                        <ImageView fitHeight="56.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="54.0" fitWidth="125.0" pickOnBounds="true" preserveRatio="true">
                             <image>
                                 <Image url="@../Images/Logo.png" />
                             </image>
@@ -65,40 +52,93 @@
                     </children>
                 </HBox>
 
-                <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                <!-- CUERPO: FORMULARIO IZQUIERDA + CATÁLOGO DERECHA -->
+                <HBox spacing="18.0" VBox.vgrow="ALWAYS">
                     <children>
-                        <VBox prefWidth="330.0" spacing="12.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5;">
+                        <!-- PANEL IZQUIERDO: DATOS DEL PRODUCTO -->
+                        <VBox prefWidth="330.0" spacing="10.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5;">
                             <padding>
-                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
                             </padding>
                             <children>
                                 <Label style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;" text="Datos del Producto" />
-                                <TextField fx:id="txtProdCodigo" prefHeight="38.0" promptText="Código del artículo" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
-                                <TextField fx:id="txtProdNombre" prefHeight="38.0" promptText="Nombre del producto" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
-                                <TextField fx:id="txtProdCategoria" prefHeight="38.0" promptText="Categoría" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
-                                <TextField fx:id="txtProdPrecio" prefHeight="38.0" promptText="Precio ($)" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
-                                <TextField fx:id="txtProdDescripcion" prefHeight="38.0" promptText="Descripción breve / unidad" style="-fx-background-color: rgba(220,235,255,0.85); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
-                                <Button fx:id="btnGuardarProducto" maxWidth="Infinity" mnemonicParsing="false" prefHeight="42.0" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="GUARDAR PRODUCTO" />
+                                <TextField fx:id="txtProdCodigo" prefHeight="36.0" promptText="Código del artículo" style="-fx-background-color: rgba(220,235,255,0.88); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
+                                <TextField fx:id="txtProdNombre" prefHeight="36.0" promptText="Nombre del producto" style="-fx-background-color: rgba(220,235,255,0.88); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
+                                <TextField fx:id="txtProdCategoria" prefHeight="36.0" promptText="Categoría" style="-fx-background-color: rgba(220,235,255,0.88); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
+                                <TextField fx:id="txtProdPrecio" prefHeight="36.0" promptText="Precio por unidad ($)" style="-fx-background-color: rgba(220,235,255,0.88); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
+
+                                <HBox spacing="8.0">
+                                    <children>
+                                        <TextField fx:id="txtProdStock" prefHeight="36.0" promptText="Stock (uds.)" HBox.hgrow="ALWAYS" style="-fx-background-color: rgba(220,235,255,0.88); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
+                                        <ComboBox fx:id="cmbPresentacion" prefHeight="36.0" prefWidth="115.0" promptText="Presentación" style="-fx-background-color: rgba(220,235,255,0.88); -fx-background-radius: 8;" />
+                                    </children>
+                                </HBox>
+
+                                <TextField fx:id="txtProdUnidadesPack" prefHeight="36.0" promptText="Unidades por pack (ej. 24, o 1 si es unidad)" style="-fx-background-color: rgba(220,235,255,0.88); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
+                                <TextField fx:id="txtProdDescripcion" prefHeight="36.0" promptText="Descripción breve" style="-fx-background-color: rgba(220,235,255,0.88); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
+
+                                <Button fx:id="btnGuardarProducto" maxWidth="Infinity" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="GUARDAR PRODUCTO" />
                             </children>
                         </VBox>
 
+                        <!-- PANEL DERECHO: CATÁLOGO + CONTROL DE CANTIDAD -->
                         <VBox spacing="12.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5;" HBox.hgrow="ALWAYS">
                             <padding>
-                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
                             </padding>
                             <children>
-                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;" text="Catálogo de Productos" />
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold;" text="Catálogo de Productos" />
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Label fx:id="lblStockDisponible" style="-fx-text-fill: #7ce0ff; -fx-font-size: 12px; -fx-font-weight: bold;" text="Stock disp.: -" />
+                                    </children>
+                                </HBox>
+
                                 <TableView fx:id="tablaProductos" VBox.vgrow="ALWAYS">
                                     <columns>
-                                        <TableColumn fx:id="colProdCodigo" prefWidth="95.0" text="Código" />
-                                        <TableColumn fx:id="colProdNombre" prefWidth="180.0" text="Nombre" />
-                                        <TableColumn fx:id="colProdCategoria" prefWidth="130.0" text="Categoría" />
-                                        <TableColumn fx:id="colProdPrecio" prefWidth="105.0" text="Precio" />
-                                        <TableColumn fx:id="colProdDescripcion" prefWidth="160.0" text="Descripción" />
+                                        <TableColumn fx:id="colProdCodigo" prefWidth="90.0" text="Código" />
+                                        <TableColumn fx:id="colProdNombre" prefWidth="175.0" text="Nombre" />
+                                        <TableColumn fx:id="colProdCategoria" prefWidth="115.0" text="Categoría" />
+                                        <TableColumn fx:id="colProdPrecio" prefWidth="95.0" text="Precio" />
+                                        <TableColumn fx:id="colProdStock" prefWidth="85.0" text="Stock" />
+                                        <TableColumn fx:id="colProdPack" prefWidth="80.0" text="Pack" />
+                                        <TableColumn fx:id="colProdDescripcion" prefWidth="175.0" text="Descripción" />
                                     </columns>
                                 </TableView>
+
+                                <!-- BARRA DE CANTIDAD Y AGREGAR A CUENTA -->
+                                <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: rgba(0,0,0,0.25); -fx-padding: 10 14; -fx-background-radius: 12;">
+                                    <children>
+                                        <Label style="-fx-text-fill: #ffffff; -fx-font-weight: bold;" text="Cantidad (uds.):" />
+                                        <Button fx:id="btnMenosCant" mnemonicParsing="false" prefHeight="34.0" prefWidth="34.0"
+                                                style="-fx-background-color: rgba(255,255,255,0.16); -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;"
+                                                text="-" />
+                                        <TextField fx:id="txtCantidadAgregar" alignment="CENTER" prefHeight="34.0" prefWidth="64.0" text="1"
+                                                   style="-fx-background-color: rgba(220,235,255,0.92); -fx-background-radius: 8; -fx-text-fill: #1e3c72; -fx-font-weight: bold;" />
+                                        <Button fx:id="btnMasCant" mnemonicParsing="false" prefHeight="34.0" prefWidth="34.0"
+                                                style="-fx-background-color: rgba(255,255,255,0.16); -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;"
+                                                text="+" />
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Button fx:id="btnAgregarACuenta" mnemonicParsing="false" prefHeight="36.0"
+                                                style="-fx-background-color: #16a34a; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 16;"
+                                                text="+ Agregar a Cuenta Activa" />
+                                    </children>
+                                </HBox>
                             </children>
                         </VBox>
+                    </children>
+                </HBox>
+
+                <!-- BOTONES INFERIORES: VER CUENTA / COBRAR Y VOLVER A MENÚ -->
+                <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                    <children>
+                        <Button fx:id="btnVolverCuenta" mnemonicParsing="false" prefHeight="38.0"
+                                style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 18;"
+                                text="Ver Cuenta / Cobrar" />
+                        <Button fx:id="btnVolverMenu" mnemonicParsing="false" prefHeight="38.0"
+                                style="-fx-background-color: rgba(255,255,255,0.14); -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.3); -fx-border-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 18;"
+                                text="← Volver a Menú" />
                     </children>
                 </HBox>
             </children>
