@@ -5,7 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c5abdbe1-446f-4fa4-86d7-c2056ae380b5" name="Changes" comment="adcf">
-      <change beforePath="$PROJECT_DIR$/src/main/resources/View/InventarioView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/View/InventarioView.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Icons2/CorteC.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Icons2/Devoluciones.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Icons2/Eva1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Icons2/Eva1x1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Icons2/Eva2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Icons2/Eva3x4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Icons2/Graficas.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Icons2/Home.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Icons2/Menu.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Icons2/PuntoV.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Icons2/Ventas.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Icons2/proveedor.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/View/SidebarView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/View/SidebarView.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,31 +58,35 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Unnamed.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "Application.Unnamed.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "master",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/cardo/IdeaProjects/EvaPV/src/main/resources",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\cardo\IdeaProjects\EvaPV\src\main\resources" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\Nueva carpeta\src\main\resources\Icons" />
     </key>

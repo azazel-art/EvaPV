@@ -26,7 +26,7 @@
             <graphic>
                 <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../Icons/CorteC.png" />
+                        <Image url="@../Icons2/CorteC.png" />
                     </image>
                 </ImageView>
             </graphic>
@@ -36,7 +36,7 @@
             <graphic>
                 <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../Icons/Devoluciones.png" />
+                        <Image url="@../Icons2/Devoluciones.png" />
                     </image>
                 </ImageView>
             </graphic>
@@ -46,7 +46,7 @@
             <graphic>
                 <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../Icons/PuntoV.png" />
+                        <Image url="@../Icons2/PuntoV.png" />
                     </image>
                 </ImageView>
             </graphic>
@@ -56,7 +56,7 @@
             <graphic>
                 <ImageView fx:id="imgSideInventarios" fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../Icons/Inventarios.png" />
+                        <Image url="@../Icons2/Proveedor.png" />
                     </image>
                 </ImageView>
             </graphic>
@@ -66,7 +66,7 @@
             <graphic>
                 <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../Icons/Graficas.png" />
+                        <Image url="@../Icons2/Graficas.png" />
                     </image>
                 </ImageView>
             </graphic>
@@ -76,7 +76,7 @@
             <graphic>
                 <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../Icons/Menu.png" />
+                        <Image url="@../Icons2/Menu.png" />
                     </image>
                 </ImageView>
             </graphic>
@@ -86,7 +86,7 @@
             <graphic>
                 <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../Icons/Ventas.png" />
+                        <Image url="@../Icons2/Ventas.png" />
                     </image>
                 </ImageView>
             </graphic>
@@ -96,7 +96,7 @@
             <graphic>
                 <ImageView fx:id="imgSideProductos" fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../Icons/Productos.png" />
+                        <Image url="@../Icons2/Productos.png" />
                     </image>
                 </ImageView>
             </graphic>
