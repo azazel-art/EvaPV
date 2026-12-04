@@ -4,11 +4,37 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c5abdbe1-446f-4fa4-86d7-c2056ae380b5" name="Changes" comment="Logos v2" />
+    <list default="true" id="c5abdbe1-446f-4fa4-86d7-c2056ae380b5" name="Changes" comment="actualizacion de iconos">
+      <change afterPath="$PROJECT_DIR$/src/main/java/Estructura/Servicios/ReporteService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Reportes/corte_caja.jrxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Reportes/inventario.jrxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Reportes/reporte_ventas.jrxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Reportes/ticket_cuenta.jrxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Estructura/Controller/CorteCajaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Estructura/Controller/CorteCajaController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Estructura/Controller/InventarioController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Estructura/Controller/InventarioController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Estructura/Controller/PuntoVentaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Estructura/Controller/PuntoVentaController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Estructura/Controller/VentasController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Estructura/Controller/VentasController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/View/CorteCajaView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/View/CorteCajaView.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/View/InventarioView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/View/InventarioView.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/View/PuntoVentaView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/View/PuntoVentaView.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/View/VentasView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/View/VentasView.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/sql/corte_caja.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/sql/corte_caja.sql" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="FxmlFile" />
+        <option value="Class" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -22,7 +48,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/azazel-art/EvaPV.git&quot;,
-    &quot;accountId&quot;: &quot;95f6362c-3a61-4a74-9c3d-ce31e6fec400&quot;
+    &quot;accountId&quot;: &quot;8504d35a-083f-48bf-bee8-c6b6b0293841&quot;
   }
 }</component>
   <component name="MavenImportPreferences">
@@ -74,6 +100,9 @@
       <recent name="C:\Users\cardo\IdeaProjects\EvaPV\src\main\resources" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\cardo\IdeaProjects\EvaPV\src\main\resources\Reportes" />
+      <recent name="C:\Users\cardo\IdeaProjects\EvaPV\src\main\resources" />
+      <recent name="C:\Users\cardo\IdeaProjects\EvaPV\src\main\resources\Icons2" />
       <recent name="D:\Nueva carpeta\src\main\resources\Icons" />
     </key>
   </component>
@@ -91,8 +120,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10315.125" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10315.125" />
+        <option value="bundled-jdk-30f59d01ecdd-34e2839f716b-intellij.indexing.shared.core-IU-262.9437.185" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.9437.185" />
       </set>
     </attachedChunks>
   </component>
@@ -122,7 +151,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="adcf" />
-    <MESSAGE value="Logos v2" />
-    <option name="LAST_COMMIT_MESSAGE" value="Logos v2" />
+    <MESSAGE value="actualizacion de iconos" />
+    <option name="LAST_COMMIT_MESSAGE" value="actualizacion de iconos" />
   </component>
 </project>

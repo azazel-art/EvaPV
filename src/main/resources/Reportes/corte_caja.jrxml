@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="CorteCajaListado"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="555"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20">
+
+    <parameter name="LOGO_IMG" class="java.awt.Image"/>
+
+    <queryString>
+        <![CDATA[
+            SELECT
+                c.id_Corte,
+                ISNULL(c.folio_Corte, CAST(c.id_Corte AS VARCHAR(25))) AS folio_Corte,
+                COALESCE(c.fecha_Cierre, c.fecha_Apertura, c.fecha_Corte, GETDATE()) AS fecha_Corte,
+                COALESCE(
+                    NULLIF(LTRIM(RTRIM(c.nombre_Turno)), ''),
+                    NULLIF(LTRIM(RTRIM(c.turno)), ''),
+                    'Turno General'
+                ) AS turno,
+                ISNULL(c.total_Efectivo_Fisico, ISNULL(c.monto_Total, 0.00)) AS total_Corte,
+                ISNULL(c.diferencia, 0.00) AS diferencia
+            FROM dbo.Cortes_Caja c
+            ORDER BY c.id_Corte DESC
+        ]]>
+    </queryString>
+
+    <field name="id_Corte" class="java.lang.Integer"/>
+    <field name="folio_Corte" class="java.lang.String"/>
+    <field name="fecha_Corte" class="java.sql.Timestamp"/>
+    <field name="turno" class="java.lang.String"/>
+    <field name="total_Corte" class="java.math.BigDecimal"/>
+    <field name="diferencia" class="java.math.BigDecimal"/>
+
+    <variable name="TOTAL_CORTES" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{id_Corte}]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+
+    <variable name="SUMA_TOTAL_CORTES" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{total_Corte}]]></variableExpression>
+        <initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+    </variable>
+
+    <variable name="SUMA_DIFERENCIAS" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{diferencia}]]></variableExpression>
+        <initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+    </variable>
+
+    <title>
+        <band height="58">
+            <image hAlign="Left" vAlign="Middle" isUsingCache="true" onErrorType="Blank">
+                <reportElement x="0" y="4" width="52" height="44"/>
+                <imageExpression><![CDATA[$P{LOGO_IMG}]]></imageExpression>
+            </image>
+
+            <staticText>
+                <reportElement x="60" y="4" width="495" height="26"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="17" isBold="true"/>
+                </textElement>
+                <text><![CDATA[EvaPV - Historial General de Cortes de Caja]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="60" y="30" width="495" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <text><![CDATA[Listado completo de cortes registrados, fechas, totales y diferencias]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="24">
+            <staticText>
+                <reportElement x="0" y="2" width="75" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Folio]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="75" y="2" width="145" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Fecha / Hora]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="220" y="2" width="145" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Turno / Corte]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="365" y="2" width="95" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Total ($)]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="460" y="2" width="95" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Diferencia ($)]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="20">
+            <textField>
+                <reportElement x="0" y="0" width="75" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{folio_Corte}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="75" y="0" width="145" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm").format($F{fecha_Corte})]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="220" y="0" width="145" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{turno}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="365" y="0" width="95" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[String.format("%.2f", $F{total_Corte})]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="460" y="0" width="95" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[String.format("%.2f", $F{diferencia})]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <summary>
+        <band height="44">
+            <textField>
+                <reportElement x="0" y="8" width="240" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Total de cortes: " + $V{TOTAL_CORTES}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="240" y="8" width="125" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["TOTAL GENERAL:"]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="365" y="8" width="95" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["$" + String.format("%.2f", $V{SUMA_TOTAL_CORTES})]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="460" y="8" width="95" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["$" + String.format("%.2f", $V{SUMA_DIFERENCIAS})]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="ReporteInventario"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="555"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20">
+
+    <parameter name="LOGO_IMG" class="java.awt.Image"/>
+
+    <queryString>
+        <![CDATA[
+            SELECT
+                p.id_Producto,
+                ISNULL(p.codigo_SKU, '') AS codigo_SKU,
+                ISNULL(p.nombre, '') AS nombre,
+                ISNULL(p.categoria, 'General') AS categoria,
+                ISNULL(p.proveedor, 'General') AS proveedor,
+                ISNULL(p.stock, 0) AS stock,
+                ISNULL(p.precio_Compra, 0.00) AS precio_Compra,
+                ISNULL(p.precio, 0.00) AS precio,
+                CAST(ISNULL(p.stock, 0) AS DECIMAL(12,2)) * ISNULL(p.precio_Compra, ISNULL(p.precio, 0.00)) AS valor_Stock
+            FROM dbo.Productos p
+            ORDER BY p.nombre ASC, p.id_Producto ASC
+        ]]>
+    </queryString>
+
+    <field name="id_Producto" class="java.lang.Integer"/>
+    <field name="codigo_SKU" class="java.lang.String"/>
+    <field name="nombre" class="java.lang.String"/>
+    <field name="categoria" class="java.lang.String"/>
+    <field name="proveedor" class="java.lang.String"/>
+    <field name="stock" class="java.lang.Integer"/>
+    <field name="precio_Compra" class="java.math.BigDecimal"/>
+    <field name="precio" class="java.math.BigDecimal"/>
+    <field name="valor_Stock" class="java.math.BigDecimal"/>
+
+    <variable name="TOTAL_PRODUCTOS" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{id_Producto}]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+
+    <variable name="SUMA_STOCK" class="java.lang.Integer" calculation="Sum">
+        <variableExpression><![CDATA[$F{stock}]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+
+    <variable name="SUMA_VALOR_INVENTARIO" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{valor_Stock}]]></variableExpression>
+        <initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+    </variable>
+
+    <title>
+        <band height="58">
+            <image hAlign="Left" vAlign="Middle" isUsingCache="true" onErrorType="Blank">
+                <reportElement x="0" y="4" width="52" height="44"/>
+                <imageExpression><![CDATA[$P{LOGO_IMG}]]></imageExpression>
+            </image>
+
+            <staticText>
+                <reportElement x="60" y="4" width="495" height="26"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="17" isBold="true"/>
+                </textElement>
+                <text><![CDATA[EvaPV - Reporte de Inventario y Existencias]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="60" y="30" width="495" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <text><![CDATA[Stock actual por producto, categoría, proveedor, precios y valuación]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="24">
+            <staticText>
+                <reportElement x="0" y="2" width="65" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Código]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="65" y="2" width="150" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Producto]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="215" y="2" width="85" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Categoría]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="300" y="2" width="110" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Proveedor]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="410" y="2" width="55" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Stock]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="465" y="2" width="90" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Precio ($)]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="20">
+            <textField>
+                <reportElement x="0" y="0" width="65" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{codigo_SKU}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="65" y="0" width="150" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{nombre}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="215" y="0" width="85" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{categoria}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="300" y="0" width="110" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{proveedor}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="410" y="0" width="55" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[String.valueOf($F{stock})]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="465" y="0" width="90" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[String.format("%.2f", $F{precio})]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <summary>
+        <band height="40">
+            <textField>
+                <reportElement x="0" y="8" width="230" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Productos: " + $V{TOTAL_PRODUCTOS}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="230" y="8" width="180" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Unidades: " + $V{SUMA_STOCK} + "   VALOR:"]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="410" y="8" width="145" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["$" + String.format("%.2f", $V{SUMA_VALOR_INVENTARIO})]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>

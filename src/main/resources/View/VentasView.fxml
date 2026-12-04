@@ -8,91 +8,113 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="660.0" prefWidth="1180.0"
-            style="-fx-background-color: radial-gradient(center 50% 50%, radius 100%, #1e3c72 0%, #0a1128 100%);"
-            stylesheets="@../sidebar-button.css"
-            xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="Estructura.Controller.VentasController">
-    <center>
-        <VBox spacing="18.0" BorderPane.alignment="CENTER">
+<VBox spacing="18.0"
+      stylesheets="@../sidebar-button.css"
+      style="-fx-background-color: radial-gradient(center 50% 50%, radius 100%, #1e3c72 0%, #0a1128 100%);"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Estructura.Controller.VentasController">
+    <padding>
+        <Insets bottom="22.0" left="26.0" right="26.0" top="22.0" />
+    </padding>
+    <children>
+        <!-- Encabezado -->
+        <HBox alignment="CENTER_LEFT" spacing="14.0">
+            <children>
+                <ImageView fitHeight="36.0" fitWidth="36.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../Icons/Ventas.png" />
+                    </image>
+                </ImageView>
+                <VBox spacing="2.0">
+                    <children>
+                        <Label style="-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;" text="Ventas" />
+                        <Label style="-fx-text-fill: rgba(255,255,255,0.72); -fx-font-size: 13px;" text="Historial de ventas por turno/corte, búsqueda, detalle de mesa y reportes" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <!-- Contenedor principal -->
+        <VBox spacing="14.0"
+              style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5;"
+              VBox.vgrow="ALWAYS">
             <padding>
-                <Insets bottom="22.0" left="26.0" right="26.0" top="22.0" />
+                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
             </padding>
             <children>
-                <HBox alignment="CENTER_LEFT" spacing="14.0">
+                <!-- Barra de búsqueda y reportes -->
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
                     <children>
-                        <VBox spacing="3.0">
-                            <children>
-                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 22px; -fx-font-weight: bold;" text="Ventas" />
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 13px;" text="Historial de ventas por turno, mesas atendidas y artículos consumidos" />
-                            </children>
-                        </VBox>
-                        <Region HBox.hgrow="ALWAYS" />
-                        <ImageView fitHeight="54.0" fitWidth="125.0" pickOnBounds="true" preserveRatio="true">
-                            <image>
-                                <Image url="@../Images/Logo.png" />
-                            </image>
-                        </ImageView>
+                        <TextField fx:id="txtBuscarVenta"
+                                   prefHeight="38.0"
+                                   promptText="Buscar venta por folio, fecha, turno, corte, mesa o cliente"
+                                   style="-fx-background-color: rgba(220,235,255,0.88); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;"
+                                   HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnBuscarVenta"
+                                mnemonicParsing="false"
+                                prefHeight="38.0"
+                                style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-padding: 0 14; -fx-cursor: hand;"
+                                text="BUSCAR" />
+                        <Button fx:id="btnActualizarVentas"
+                                mnemonicParsing="false"
+                                prefHeight="38.0"
+                                styleClass="sidebar-button"
+                                text="Actualizar" />
+                        <Button fx:id="btnVerReporteVentas"
+                                mnemonicParsing="false"
+                                prefHeight="38.0"
+                                style="-fx-background-color: #195b8a; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-padding: 0 14; -fx-cursor: hand;"
+                                text="VISTA PREVIA" />
+                        <Button fx:id="btnExportarPdfVentas"
+                                mnemonicParsing="false"
+                                prefHeight="38.0"
+                                style="-fx-background-color: #2e7d32; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-padding: 0 14; -fx-cursor: hand;"
+                                text="EXPORTAR PDF" />
                     </children>
                 </HBox>
 
-                <VBox spacing="12.0" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5;" VBox.vgrow="ALWAYS">
+                <!-- Tabla de ventas -->
+                <TableView fx:id="tablaVentas" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colVentaFolio" prefWidth="95.0" text="Folio" />
+                        <TableColumn fx:id="colVentaFecha" prefWidth="135.0" text="Fecha / Hora" />
+                        <TableColumn fx:id="colVentaTurno" prefWidth="150.0" text="Turno / Corte" />
+                        <TableColumn fx:id="colVentaMesa" prefWidth="80.0" text="Mesa" />
+                        <TableColumn fx:id="colVentaCliente" prefWidth="130.0" text="Cliente / Cuenta" />
+                        <TableColumn fx:id="colVentaArticulos" prefWidth="80.0" text="Artículos" />
+                        <TableColumn fx:id="colVentaTotal" prefWidth="95.0" text="Total ($)" />
+                        <TableColumn fx:id="colVentaEstado" prefWidth="120.0" text="Estado" />
+                    </columns>
+                </TableView>
+
+                <!-- Detalle de artículos vendidos en la venta seleccionada -->
+                <VBox spacing="8.0"
+                      style="-fx-background-color: rgba(255,255,255,0.05); -fx-background-radius: 14; -fx-border-color: rgba(255,255,255,0.16); -fx-border-radius: 14;"
+                      prefHeight="185.0">
                     <padding>
-                        <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                        <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
                     </padding>
                     <children>
-                        <HBox alignment="CENTER_LEFT" spacing="10.0">
-                            <children>
-                                <TextField fx:id="txtBuscarVenta" prefHeight="36.0" HBox.hgrow="ALWAYS"
-                                           promptText="Buscar venta por folio, mesa, turno, fecha o cliente..."
-                                           style="-fx-background-color: rgba(220,235,255,0.92); -fx-background-radius: 8; -fx-prompt-text-fill: #555555; -fx-text-fill: #1e3c72;" />
-                                <Button fx:id="btnBuscarVenta" mnemonicParsing="false" prefHeight="36.0"
-                                        style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 18;"
-                                        text="BUSCAR" />
-                                <Button fx:id="btnActualizarVentas" mnemonicParsing="false" prefHeight="36.0"
-                                        style="-fx-background-color: rgba(255,255,255,0.14); -fx-text-fill: #ffffff; -fx-border-color: rgba(255,255,255,0.3); -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0 14;"
-                                        text="Actualizar" />
-                            </children>
-                        </HBox>
-
-                        <TableView fx:id="tablaVentas" VBox.vgrow="ALWAYS">
+                        <Label fx:id="lblDetalleVentaMesa"
+                               style="-fx-text-fill: #7ce0ff; -fx-font-size: 13px; -fx-font-weight: bold;"
+                               text="Selecciona una venta para ver el detalle de artículos" />
+                        <TableView fx:id="tablaDetalleVenta" VBox.vgrow="ALWAYS">
                             <columns>
-                                <TableColumn fx:id="colVentaFolio" prefWidth="115.0" text="Folio" />
-                                <TableColumn fx:id="colVentaFecha" prefWidth="150.0" text="Fecha / Hora" />
-                                <TableColumn fx:id="colVentaTurno" prefWidth="165.0" text="Turno / Corte" />
-                                <TableColumn fx:id="colVentaMesa" prefWidth="110.0" text="Mesa" />
-                                <TableColumn fx:id="colVentaCliente" prefWidth="170.0" text="Cliente / Cuenta" />
-                                <TableColumn fx:id="colVentaArticulos" prefWidth="95.0" text="Artículos" />
-                                <TableColumn fx:id="colVentaTotal" prefWidth="115.0" text="Total ($)" />
-                                <TableColumn fx:id="colVentaEstado" prefWidth="115.0" text="Estado" />
+                                <TableColumn fx:id="colDetCodigo" prefWidth="95.0" text="Código" />
+                                <TableColumn fx:id="colDetArticulo" prefWidth="210.0" text="Artículo" />
+                                <TableColumn fx:id="colDetCategoria" prefWidth="130.0" text="Categoría" />
+                                <TableColumn fx:id="colDetCant" prefWidth="75.0" text="Cant." />
+                                <TableColumn fx:id="colDetPrecio" prefWidth="95.0" text="Precio" />
+                                <TableColumn fx:id="colDetSubtotal" prefWidth="105.0" text="Subtotal" />
                             </columns>
                         </TableView>
-
-                        <VBox spacing="8.0" style="-fx-background-color: rgba(0,0,0,0.25); -fx-padding: 12; -fx-background-radius: 12;">
-                            <children>
-                                <Label fx:id="lblDetalleVentaMesa" style="-fx-text-fill: #7ce0ff; -fx-font-size: 13px; -fx-font-weight: bold;"
-                                       text="Selecciona una venta para ver qué artículos se vendieron a esa mesa" />
-                                <TableView fx:id="tablaDetalleVenta" prefHeight="135.0">
-                                    <columns>
-                                        <TableColumn fx:id="colDetCodigo" prefWidth="110.0" text="Código" />
-                                        <TableColumn fx:id="colDetArticulo" prefWidth="260.0" text="Artículo Vendido" />
-                                        <TableColumn fx:id="colDetCategoria" prefWidth="140.0" text="Categoría" />
-                                        <TableColumn fx:id="colDetCant" prefWidth="90.0" text="Cantidad" />
-                                        <TableColumn fx:id="colDetPrecio" prefWidth="110.0" text="Precio" />
-                                        <TableColumn fx:id="colDetSubtotal" prefWidth="120.0" text="Subtotal" />
-                                    </columns>
-                                </TableView>
-                            </children>
-                        </VBox>
                     </children>
                 </VBox>
             </children>
         </VBox>
-    </center>
-</BorderPane>
+    </children>
+</VBox>

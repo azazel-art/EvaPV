@@ -1,6 +1,7 @@
 package Estructura.Controller;
 
 import Estructura.Servicios.ConexionDB;
+import Estructura.Servicios.ReporteService;
 import Estructura.Servicios.SqlQueryLoader;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -14,6 +15,10 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.InputStream;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -21,10 +26,15 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 import java.util.ResourceBundle;
 
 public class VentasController implements Initializable {
+
+    private static final String RUTA_REPORTE_VENTAS = "/Reportes/reporte_ventas.jrxml";
+    private static final String RUTA_LOGO = "/Images/Logo.png";
 
     public record FilaVenta(
             int idCuenta,
@@ -50,6 +60,8 @@ public class VentasController implements Initializable {
     @FXML private TextField txtBuscarVenta;
     @FXML private Button btnBuscarVenta;
     @FXML private Button btnActualizarVentas;
+    @FXML private Button btnVerReporteVentas;
+    @FXML private Button btnExportarPdfVentas;
 
     @FXML private TableView<FilaVenta> tablaVentas;
     @FXML private TableColumn<FilaVenta, String> colVentaFolio;
@@ -80,19 +92,32 @@ public class VentasController implements Initializable {
         asegurarEsquemaTurnos();
         configurarTablas();
 
-        btnBuscarVenta.setOnAction(e -> cargarVentas(txtBuscarVenta.getText().trim()));
-        btnActualizarVentas.setOnAction(e -> {
-            txtBuscarVenta.clear();
-            cargarVentas("");
-        });
-        txtBuscarVenta.textProperty().addListener((obs, oldVal, val) ->
-                cargarVentas(val != null ? val.trim() : ""));
-
-        tablaVentas.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, venta) -> {
-            if (venta != null) {
-                cargarDetalleDeVenta(venta);
-            }
-        });
+        if (btnBuscarVenta != null) {
+            btnBuscarVenta.setOnAction(e -> cargarVentas(txtBuscarVenta != null ? txtBuscarVenta.getText().trim() : ""));
+        }
+        if (btnActualizarVentas != null) {
+            btnActualizarVentas.setOnAction(e -> {
+                if (txtBuscarVenta != null) txtBuscarVenta.clear();
+                cargarVentas("");
+            });
+        }
+        if (btnVerReporteVentas != null) {
+            btnVerReporteVentas.setOnAction(e -> verReporteVentas());
+        }
+        if (btnExportarPdfVentas != null) {
+            btnExportarPdfVentas.setOnAction(e -> exportarPdfVentas());
+        }
+        if (txtBuscarVenta != null) {
+            txtBuscarVenta.textProperty().addListener((obs, oldVal, val) ->
+                    cargarVentas(val != null ? val.trim() : ""));
+        }
+        if (tablaVentas != null) {
+            tablaVentas.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, venta) -> {
+                if (venta != null) {
+                    cargarDetalleDeVenta(venta);
+                }
+            });
+        }
 
         cargarVentas("");
     }
@@ -108,23 +133,67 @@ public class VentasController implements Initializable {
     }
 
     private void configurarTablas() {
-        colVentaFolio.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().folio()));
-        colVentaFecha.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().fechaHora()));
-        colVentaTurno.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().turno()));
-        colVentaMesa.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().mesa()));
-        colVentaCliente.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().cliente()));
-        colVentaArticulos.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().articulos())));
-        colVentaTotal.setCellValueFactory(d -> new SimpleStringProperty(String.format(Locale.US, "%.2f", d.getValue().total())));
-        colVentaEstado.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().estado()));
-        tablaVentas.setItems(listaVentas);
+        if (colVentaFolio != null) colVentaFolio.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().folio()));
+        if (colVentaFecha != null) colVentaFecha.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().fechaHora()));
+        if (colVentaTurno != null) colVentaTurno.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().turno()));
+        if (colVentaMesa != null) colVentaMesa.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().mesa()));
+        if (colVentaCliente != null) colVentaCliente.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().cliente()));
+        if (colVentaArticulos != null) colVentaArticulos.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().articulos())));
+        if (colVentaTotal != null) colVentaTotal.setCellValueFactory(d -> new SimpleStringProperty(String.format(Locale.US, "%.2f", d.getValue().total())));
+        if (colVentaEstado != null) colVentaEstado.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().estado()));
+        if (tablaVentas != null) tablaVentas.setItems(listaVentas);
 
-        colDetCodigo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().codigo()));
-        colDetArticulo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().articulo()));
-        colDetCategoria.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().categoria()));
-        colDetCant.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().cantidad())));
-        colDetPrecio.setCellValueFactory(d -> new SimpleStringProperty(String.format(Locale.US, "$%.2f", d.getValue().precio())));
-        colDetSubtotal.setCellValueFactory(d -> new SimpleStringProperty(String.format(Locale.US, "$%.2f", d.getValue().subtotal())));
-        tablaDetalleVenta.setItems(listaDetalle);
+        if (colDetCodigo != null) colDetCodigo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().codigo()));
+        if (colDetArticulo != null) colDetArticulo.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().articulo()));
+        if (colDetCategoria != null) colDetCategoria.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().categoria()));
+        if (colDetCant != null) colDetCant.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().cantidad())));
+        if (colDetPrecio != null) colDetPrecio.setCellValueFactory(d -> new SimpleStringProperty(String.format(Locale.US, "$%.2f", d.getValue().precio())));
+        if (colDetSubtotal != null) colDetSubtotal.setCellValueFactory(d -> new SimpleStringProperty(String.format(Locale.US, "$%.2f", d.getValue().subtotal())));
+        if (tablaDetalleVenta != null) tablaDetalleVenta.setItems(listaDetalle);
+    }
+
+    private BufferedImage cargarLogo() {
+        String[] rutas = {"/Images/Logo.png", "/Icons/Logo.png", "/Logo.png"};
+        for (String ruta : rutas) {
+            try (InputStream is = ReporteService.class.getResourceAsStream(ruta)) {
+                if (is != null) {
+                    return ImageIO.read(is);
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        return null;
+    }
+
+    private Map<String, Object> construirParametrosReporte() {
+        Map<String, Object> parametros = new HashMap<>();
+        BufferedImage logo = cargarLogo();
+        if (logo != null) {
+            parametros.put("LOGO_IMG", logo);
+        }
+        return parametros;
+    }
+
+    private void verReporteVentas() {
+        try {
+            ReporteService.mostrarVistaPrevia(RUTA_REPORTE_VENTAS, construirParametrosReporte());
+        } catch (Exception e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al mostrar reporte de ventas", e.getMessage());
+        }
+    }
+
+    private void exportarPdfVentas() {
+        try {
+            File pdf = ReporteService.exportarAPdf(
+                    RUTA_REPORTE_VENTAS,
+                    construirParametrosReporte(),
+                    "reportes_pdf/Historial_Ventas.pdf"
+            );
+            mostrarAlerta(Alert.AlertType.INFORMATION, "PDF de ventas generado",
+                    "Reporte exportado en:\n" + pdf.getAbsolutePath());
+        } catch (Exception e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error al exportar PDF de ventas", e.getMessage());
+        }
     }
 
     private void cargarVentas(String filtro) {

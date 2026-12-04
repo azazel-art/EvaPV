@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="ReporteVentas"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="555"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20">
+
+    <parameter name="LOGO_IMG" class="java.awt.Image"/>
+
+    <queryString>
+        <![CDATA[
+            SELECT
+                c.id_Cuenta,
+                ISNULL(c.codigo_Cuenta, CAST(c.id_Cuenta AS VARCHAR(20))) AS codigo_Cuenta,
+                ISNULL(c.nombre_Cuenta, 'General') AS nombre_Cuenta,
+                ISNULL(c.mesa, '-') AS mesa,
+                ISNULL(t.folio_Corte, 'Sin corte') AS folio_Corte,
+                ISNULL(c.metodo_Pago, 'Efectivo') AS metodo_Pago,
+                ISNULL(c.estado, 'CERRADA') AS estado,
+                COALESCE(c.fecha_Cierre, c.fecha_Apertura, GETDATE()) AS fecha_Registro,
+                ISNULL((
+                    SELECT SUM(d.cantidad)
+                    FROM dbo.Detalle_Cuenta d
+                    WHERE d.id_Cuenta = c.id_Cuenta
+                ), 0) AS total_Articulos,
+                ISNULL(c.total_Cuenta, 0.00) AS total_Cuenta
+            FROM dbo.Cuentas_Mesa c
+            LEFT JOIN dbo.Cortes_Caja t ON t.id_Corte = c.id_Corte
+            WHERE c.estado IN ('PAGADA', 'CERRADA')
+            ORDER BY COALESCE(c.fecha_Cierre, c.fecha_Apertura) DESC, c.id_Cuenta DESC
+        ]]>
+    </queryString>
+
+    <field name="id_Cuenta" class="java.lang.Integer"/>
+    <field name="codigo_Cuenta" class="java.lang.String"/>
+    <field name="nombre_Cuenta" class="java.lang.String"/>
+    <field name="mesa" class="java.lang.String"/>
+    <field name="folio_Corte" class="java.lang.String"/>
+    <field name="metodo_Pago" class="java.lang.String"/>
+    <field name="estado" class="java.lang.String"/>
+    <field name="fecha_Registro" class="java.sql.Timestamp"/>
+    <field name="total_Articulos" class="java.lang.Integer"/>
+    <field name="total_Cuenta" class="java.math.BigDecimal"/>
+
+    <variable name="TOTAL_VENTAS_COUNT" class="java.lang.Integer" calculation="Count">
+        <variableExpression><![CDATA[$F{id_Cuenta}]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+
+    <variable name="SUMA_ARTICULOS" class="java.lang.Integer" calculation="Sum">
+        <variableExpression><![CDATA[$F{total_Articulos}]]></variableExpression>
+        <initialValueExpression><![CDATA[0]]></initialValueExpression>
+    </variable>
+
+    <variable name="SUMA_VENTAS" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{total_Cuenta}]]></variableExpression>
+        <initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+    </variable>
+
+    <title>
+        <band height="58">
+            <image hAlign="Left" vAlign="Middle" isUsingCache="true" onErrorType="Blank">
+                <reportElement x="0" y="4" width="52" height="44"/>
+                <imageExpression><![CDATA[$P{LOGO_IMG}]]></imageExpression>
+            </image>
+
+            <staticText>
+                <reportElement x="60" y="4" width="495" height="26"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="17" isBold="true"/>
+                </textElement>
+                <text><![CDATA[EvaPV - Historial General de Ventas]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="60" y="30" width="495" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <text><![CDATA[Cuentas cerradas y pagadas, mesas, cortes asociados, artículos y montos]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="24">
+            <staticText>
+                <reportElement x="0" y="2" width="75" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Folio]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="75" y="2" width="110" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Fecha / Hora]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="185" y="2" width="85" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Corte]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="270" y="2" width="135" height="20"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Cliente / Mesa]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="405" y="2" width="55" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Art.]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="460" y="2" width="95" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Total ($)]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="20">
+            <textField>
+                <reportElement x="0" y="0" width="75" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{codigo_Cuenta}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="75" y="0" width="110" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm").format($F{fecha_Registro})]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="185" y="0" width="85" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{folio_Corte}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="270" y="0" width="135" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{nombre_Cuenta} + " (M. " + $F{mesa} + ")"]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="405" y="0" width="55" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[String.valueOf($F{total_Articulos})]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="460" y="0" width="95" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[String.format("%.2f", $F{total_Cuenta})]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <summary>
+        <band height="40">
+            <textField>
+                <reportElement x="0" y="8" width="240" height="18"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Total de ventas: " + $V{TOTAL_VENTAS_COUNT}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="240" y="8" width="165" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Artículos: " + $V{SUMA_ARTICULOS} + "   TOTAL:"]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="405" y="8" width="150" height="18"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["$" + String.format("%.2f", $V{SUMA_VENTAS})]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>

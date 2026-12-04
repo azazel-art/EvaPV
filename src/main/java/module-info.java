@@ -2,7 +2,8 @@ module EvaPV {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.sql;
-    requires com.microsoft.sqlserver.jdbc;
+    requires java.desktop;
+    requires jasperreports;
 
     opens Estructura to javafx.fxml;
     opens Estructura.Controller to javafx.fxml;
