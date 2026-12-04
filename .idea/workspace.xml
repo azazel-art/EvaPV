@@ -4,19 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c5abdbe1-446f-4fa4-86d7-c2056ae380b5" name="Changes" comment="adcf">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Icons/CorteC.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Icons/CorteC.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Icons/Devoluciones.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Icons/Devoluciones.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Icons/Graficas.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Icons/Graficas.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Icons/Inventarios.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Icons/Inventarios.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Icons/Menu.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Icons/Menu.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Icons/Productos.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Icons/Productos.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Icons/PuntoV.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Icons/PuntoV.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Icons/Ventas.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Icons/Ventas.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/View/HomeView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/View/HomeView.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/View/MenuView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/View/MenuView.fxml" afterDir="false" />
-    </list>
+    <list default="true" id="c5abdbe1-446f-4fa4-86d7-c2056ae380b5" name="Changes" comment="Logos v2" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -134,6 +122,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="adcf" />
-    <option name="LAST_COMMIT_MESSAGE" value="adcf" />
+    <MESSAGE value="Logos v2" />
+    <option name="LAST_COMMIT_MESSAGE" value="Logos v2" />
   </component>
 </project>
