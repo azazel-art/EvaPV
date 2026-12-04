@@ -14,7 +14,7 @@
             <children>
                 <ImageView fitHeight="40.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../Icons/Eva1.png" />
+                        <Image url="@../Images/Logo.png" />
                     </image>
                 </ImageView>
 
