@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c5abdbe1-446f-4fa4-86d7-c2056ae380b5" name="Changes" comment="">
+    <list default="true" id="c5abdbe1-446f-4fa4-86d7-c2056ae380b5" name="Changes" comment="adcf">
       <change beforePath="$PROJECT_DIR$/src/main/resources/View/InventarioView.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/View/InventarioView.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -117,5 +117,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="adcf" />
+    <option name="LAST_COMMIT_MESSAGE" value="adcf" />
   </component>
 </project>
