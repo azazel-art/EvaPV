@@ -178,7 +178,7 @@
                                     <graphic>
                                         <VBox alignment="CENTER" spacing="8.0">
                                             <children>
-                                                <ImageView fx:id="imgProductos" fitHeight="86.0" fitWidth="93.0" pickOnBounds="true" preserveRatio="true">
+                                                <ImageView fx:id="imgProductos" fitHeight="81.0" fitWidth="97.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
                                           <Image url="@../Icons/Productos.png" />
                                        </image></ImageView>

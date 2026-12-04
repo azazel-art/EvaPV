@@ -1,24 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="650.0" prefWidth="1150.0"
-            style="-fx-background-color: radial-gradient(center 50% 50%, radius 100%, #1e3c72 0%, #0a1128 100%);"
-            stylesheets="@../sidebar-button.css"
-            xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="Estructura.Controller.MenuController">
+<BorderPane prefHeight="650.0" prefWidth="1150.0" style="-fx-background-color: radial-gradient(center 50% 50%, radius 100%, #1e3c72 0%, #0a1128 100%);" stylesheets="@../sidebar-button.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Estructura.Controller.MenuController">
     <center>
         <VBox spacing="20.0" BorderPane.alignment="CENTER">
             <padding>
@@ -61,86 +48,152 @@
                     </rowConstraints>
                     <children>
                         <!-- 1. Platillos -->
-                        <VBox fx:id="cardPlatillos" alignment="CENTER" spacing="10.0"
-                              style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5; -fx-cursor: hand;"
-                              GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <VBox fx:id="cardPlatillos" alignment="CENTER_LEFT" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5; -fx-cursor: hand;" GridPane.columnIndex="0" GridPane.rowIndex="0">
                             <padding>
-                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                                <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
                             </padding>
                             <children>
-                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="Platillos" />
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;" text="Especialidades y comida principal" />
-                                <Button fx:id="btnSeccionPlatillos" mnemonicParsing="false" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="Ver Platillos" />
+                                <HBox alignment="CENTER_LEFT" spacing="16.0" VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <ImageView fitHeight="220.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../Icons/Platillos.png" />
+                                            </image>
+                                        </ImageView>
+                                        <VBox alignment="CENTER_LEFT" spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="Platillos" />
+                                                <Label style="-fx-text-fill: rgba(255,255,255,0.72); -fx-font-size: 12px;" text="Especialidades y comida principal" wrapText="true" />
+                                                <Button fx:id="btnSeccionPlatillos" mnemonicParsing="false" prefHeight="40.0" prefWidth="133.0" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 6 14 6 14;" text="Ver Platillos" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
                             </children>
                         </VBox>
 
                         <!-- 2. Bebidas -->
-                        <VBox fx:id="cardBebidas" alignment="CENTER" spacing="10.0"
-                              style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5; -fx-cursor: hand;"
-                              GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <VBox fx:id="cardBebidas" alignment="CENTER_LEFT" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5; -fx-cursor: hand;" GridPane.columnIndex="1" GridPane.rowIndex="0">
                             <padding>
-                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                                <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
                             </padding>
                             <children>
-                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="Bebidas" />
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;" text="Café, refrescos, jugos y bebidas" />
-                                <Button fx:id="btnSeccionBebidas" mnemonicParsing="false" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="Ver Bebidas" />
+                                <HBox alignment="CENTER_LEFT" spacing="16.0" VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <ImageView fitHeight="220.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../Icons/Bebidas.png" />
+                                            </image>
+                                        </ImageView>
+                                        <VBox alignment="CENTER_LEFT" spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="Bebidas" />
+                                                <Label style="-fx-text-fill: rgba(255,255,255,0.72); -fx-font-size: 12px;" text="Café, refrescos, jugos y bebidas" wrapText="true" />
+                                                <Button fx:id="btnSeccionBebidas" mnemonicParsing="false" prefHeight="46.0" prefWidth="131.0" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 6 14 6 14;" text="Ver Bebidas" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
                             </children>
                         </VBox>
 
                         <!-- 3. Botellas -->
-                        <VBox fx:id="cardBotellas" alignment="CENTER" spacing="10.0"
-                              style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5; -fx-cursor: hand;"
-                              GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <VBox fx:id="cardBotellas" alignment="CENTER_LEFT" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5; -fx-cursor: hand;" GridPane.columnIndex="2" GridPane.rowIndex="0">
                             <padding>
-                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                                <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
                             </padding>
                             <children>
-                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="Botellas" />
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;" text="Licores, vinos y botellas" />
-                                <Button fx:id="btnSeccionBotellas" mnemonicParsing="false" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="Ver Botellas" />
+                                <HBox alignment="CENTER_LEFT" spacing="16.0" VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <ImageView fitHeight="220.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../Icons/Botellas.png" />
+                                            </image>
+                                        </ImageView>
+                                        <VBox alignment="CENTER_LEFT" spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="Botellas" />
+                                                <Label style="-fx-text-fill: rgba(255,255,255,0.72); -fx-font-size: 12px;" text="Licores, vinos y botellas" wrapText="true" />
+                                                <Button fx:id="btnSeccionBotellas" mnemonicParsing="false" prefHeight="44.0" prefWidth="140.0" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 6 14 6 14;" text="Ver Botellas" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
                             </children>
                         </VBox>
 
                         <!-- 4. Postres -->
-                        <VBox fx:id="cardPostres" alignment="CENTER" spacing="10.0"
-                              style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5; -fx-cursor: hand;"
-                              GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <VBox fx:id="cardPostres" alignment="CENTER_LEFT" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5; -fx-cursor: hand;" GridPane.columnIndex="0" GridPane.rowIndex="1">
                             <padding>
-                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                                <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
                             </padding>
                             <children>
-                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="Postres" />
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;" text="Repostería, dulces y postres" />
-                                <Button fx:id="btnSeccionPostres" mnemonicParsing="false" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="Ver Postres" />
+                                <HBox alignment="CENTER_LEFT" spacing="16.0" VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <ImageView fitHeight="220.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../Icons/Postres.png" />
+                                            </image>
+                                        </ImageView>
+                                        <VBox alignment="CENTER_LEFT" spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="Postres" />
+                                                <Label style="-fx-text-fill: rgba(255,255,255,0.72); -fx-font-size: 12px;" text="Repostería, dulces y postres" wrapText="true" />
+                                                <Button fx:id="btnSeccionPostres" mnemonicParsing="false" prefHeight="42.0" prefWidth="132.0" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 6 14 6 14;" text="Ver Postres" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
                             </children>
                         </VBox>
 
                         <!-- 5. Cenas -->
-                        <VBox fx:id="cardCenas" alignment="CENTER" spacing="10.0"
-                              style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5; -fx-cursor: hand;"
-                              GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <VBox fx:id="cardCenas" alignment="CENTER_LEFT" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5; -fx-cursor: hand;" GridPane.columnIndex="1" GridPane.rowIndex="1">
                             <padding>
-                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                                <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
                             </padding>
                             <children>
-                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="Cenas" />
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;" text="Opciones para cena" />
-                                <Button fx:id="btnSeccionCenas" mnemonicParsing="false" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="Ver Cenas" />
+                                <HBox alignment="CENTER_LEFT" spacing="16.0" VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <ImageView fitHeight="220.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../Icons/Cenas.png" />
+                                            </image>
+                                        </ImageView>
+                                        <VBox alignment="CENTER_LEFT" spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="Cenas" />
+                                                <Label style="-fx-text-fill: rgba(255,255,255,0.72); -fx-font-size: 12px;" text="Opciones para cena" wrapText="true" />
+                                                <Button fx:id="btnSeccionCenas" mnemonicParsing="false" prefHeight="39.0" prefWidth="128.0" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 6 14 6 14;" text="Ver Cenas" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
                             </children>
                         </VBox>
 
                         <!-- 6. Restaurante -->
-                        <VBox fx:id="cardRestaurante" alignment="CENTER" spacing="10.0"
-                              style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5; -fx-cursor: hand;"
-                              GridPane.columnIndex="2" GridPane.rowIndex="1">
+                        <VBox fx:id="cardRestaurante" alignment="CENTER_LEFT" style="-fx-background-color: rgba(255,255,255,0.08); -fx-background-radius: 20; -fx-border-color: rgba(255,255,255,0.25); -fx-border-radius: 20; -fx-border-width: 1.5; -fx-cursor: hand;" GridPane.columnIndex="2" GridPane.rowIndex="1">
                             <padding>
-                                <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+                                <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
                             </padding>
                             <children>
-                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="Restaurante" />
-                                <Label style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px;" text="Complementos y consumo de mesa" />
-                                <Button fx:id="btnSeccionRestaurante" mnemonicParsing="false" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" text="Ver Restaurante" />
+                                <HBox alignment="CENTER_LEFT" spacing="16.0" VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <ImageView fitHeight="220.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../Icons/Restaurante.png" />
+                                            </image>
+                                        </ImageView>
+                                        <VBox alignment="CENTER_LEFT" spacing="6.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label style="-fx-text-fill: #ffffff; -fx-font-size: 20px; -fx-font-weight: bold;" text="Restaurante" />
+                                                <Label style="-fx-text-fill: rgba(255,255,255,0.72); -fx-font-size: 12px;" text="Complementos y consumo de mesa" wrapText="true" />
+                                                <Button fx:id="btnSeccionRestaurante" mnemonicParsing="false" prefHeight="43.0" prefWidth="132.0" style="-fx-background-color: #0d82cb; -fx-text-fill: #ffffff; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 6 14 6 14;" text="Ver Restaurante" />
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
                             </children>
                         </VBox>
                     </children>
